@@ -299,7 +299,7 @@ body.abierta .entra:nth-child(5){transition-delay:1.1s}
   <div class="pv-fondo" aria-hidden="true"></div>
   <div class="pv-caja" id="pvCaja">
     <img class="pv" src="../crear/assets/temas/luna-medianoche/portada.webp?v=1796681080" alt="" fetchpriority="high" decoding="async">
-    <video class="pv" id="pVideo" muted playsinline preload="auto" poster="../crear/assets/temas/luna-medianoche/portada.webp?v=1796681080"></video>
+    <video class="pv" id="pVideo" muted playsinline preload="auto" poster="../crear/assets/temas/luna-medianoche/portada.webp?v=1796681080"><source src="../crear/assets/temas/luna-medianoche/portada.mp4?v=1796681076" type="video/mp4"></video>
     <div class="pv-tapa" aria-hidden="true"></div>
     <div class="p-luz" aria-hidden="true"></div>
     <div class="p-lienzo" id="pLienzo">
@@ -515,7 +515,7 @@ window.__iyAnimarApertura=function(fin){
   port.classList.add('abriendo'); vibrar(20);
   var bt=$('.p-halo'); if(bt){ var q=enLienzo(bt); rafaga(q.x,q.y,30); }
   function respaldo(){ if(hecho||port.classList.contains('respaldo')) return; port.classList.add('respaldo'); try{ pv&&pv.pause(); }catch(e){} setTimeout(function(){ if(!hecho) velo.classList.add('medio'); },1100); setTimeout(acabar,1800); }
-  if(reducir||!pv||pv.error){ respaldo(); return; }
+  if(reducir||!pv||pv.error||(!pv.currentSrc&&!pv.querySelector('source'))){ respaldo(); return; }
   var arranco=false; pv.addEventListener('playing',function(){ arranco=true; },{once:true});
   try{ pv.currentTime=0; }catch(e){}
   var pr=pv.play(); if(pr&&pr.catch) pr.catch(function(e){ if(!e||e.name!=='AbortError') respaldo(); });
