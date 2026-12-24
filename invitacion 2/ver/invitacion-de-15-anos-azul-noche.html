@@ -127,13 +127,9 @@ html.js .rev.visto .entra{opacity:1;transform:none}
 #fin .plazo{margin:8px 0 18px}
 #fin .cita{font:400 18px/1.4 var(--f-d);color:#E4ECF7;margin-top:22px;text-wrap:balance}
 #fin .nombre{font-size:92px;margin-top:4px;max-width:100%}
-.pie{padding:12px 20px calc(20px + env(safe-area-inset-bottom));text-align:center;font-size:14px;color:#C3D1E6}.pie a{color:inherit;text-underline-offset:4px}
-@media (max-aspect-ratio:9/10){html.iy-cta-on #fin{padding-top:calc(var(--H) * .55 - var(--iy-cta-h,68px));min-height:calc(var(--H) - var(--iy-cta-h,68px))}}      /* en la muestra, el cierre se compone encima de su barra */
+
 
 /* ---- botones fijos ---- */
-#idioma{position:fixed;left:max(12px,var(--dv-r,0px));top:calc(env(safe-area-inset-top) + 12px);z-index:320;display:flex;align-items:center;height:30px;padding:0 3px;border-radius:99px;background:var(--hielo);color:var(--noche);font:400 13px/1 var(--f-b);text-decoration:none;box-shadow:0 2px 8px rgba(4,9,24,.4)}
-#idioma::before{content:"";position:absolute;inset:-8px -4px}#idioma span{padding:0 8px;line-height:24px}#idioma .ya{background:var(--noche);color:var(--hielo);border-radius:99px}#idioma i{width:0}
-html.en-iframe #idioma{display:none}
 #musica{position:fixed;right:14px;left:auto;top:calc(env(safe-area-inset-top) + 10px);bottom:auto!important;z-index:120;width:44px;height:44px;border-radius:50%;border:0;background:var(--hielo);color:var(--noche);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 10px rgba(4,9,24,.45)}
 body #musica.espera .mu-tip{animation:tipva .7s ease 6s forwards}@keyframes tipva{to{opacity:0;visibility:hidden}}
 
@@ -173,7 +169,7 @@ body #musica.espera .mu-tip{animation:tipva .7s ease 6s forwards}@keyframes tipv
   try { if (window.self !== window.top) r.classList.add('en-iframe'); } catch (e) { r.classList.add('en-iframe'); }
 })();
 </script>
-<div id="yt-holder" style="position:fixed;left:0;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;z-index:-1" aria-hidden="true"><div id="ytplayer"></div></div><script>(function(){var y=window.__iyYT={api:false,al:null,ya:false,cargar:function(){if(y.ya)return;y.ya=true;var d=document.getElementById("ytplayer"),f=document.createElement("iframe");f.id="ytplayer";f.width=220;f.height=124;f.title="";f.tabIndex=-1;f.setAttribute("allow","autoplay; encrypted-media");f.setAttribute("loading","lazy");f.referrerPolicy="strict-origin-when-cross-origin";f.src="https://www.youtube.com/embed/Pzkl9aGQd5s?enablejsapi=1&controls=0&loop=1&playlist=Pzkl9aGQd5s&playsinline=1&rel=0&origin="+encodeURIComponent(location.origin);if(d&&d.parentNode)d.parentNode.replaceChild(f,d);window.onYouTubeIframeAPIReady=function(){y.api=true;if(y.al)y.al()};var s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";s.async=true;s.onerror=function(){y.mal=true;if(y.al)y.al()};document.head.appendChild(s)}};y.cargar()})()</script><style>#musica .mu-off{display:none}#musica:not(.sonando) .mu-on{display:none}#musica:not(.sonando) .mu-off{display:block}#musica .mu-tip{position:absolute;right:calc(100% + 10px);top:50%;transform:translateY(-50%);white-space:nowrap;font:600 12px/1 system-ui,sans-serif;letter-spacing:.02em;text-transform:none;padding:9px 12px;border-radius:30px;background:#fff;color:#3a2a30;box-shadow:0 6px 18px rgba(0,0,0,.18);opacity:0;visibility:hidden;transition:opacity .4s ease,visibility .4s}#musica.espera .mu-tip{opacity:1;visibility:visible}#musica.espera{animation:muLlama 1.8s ease-in-out infinite}@keyframes muLlama{0%,100%{transform:none}50%{transform:translateY(-4px) scale(1.06)}}#musica .mu-onda{animation:muOnda 1.4s ease-in-out infinite;transform-origin:center}#musica .mu-onda.b{animation-delay:.35s}@keyframes muOnda{0%,100%{opacity:.25}50%{opacity:1}}@media (prefers-reduced-motion:reduce){#musica.espera,#musica .mu-onda{animation:none}}</style><button id="musica" type="button" aria-label="Pausar o reanudar la música" aria-pressed="false" title="Música"><svg class="mu-on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l8-1.4"/><circle cx="6" cy="18" r="3"/><path class="mu-onda" d="M17.5 8.5a4 4 0 0 1 0 5"/><path class="mu-onda b" d="M20 6.5a7 7 0 0 1 0 9"/></svg><svg class="mu-off" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path d="M3 3l18 18"/></svg><span class="mu-tip">Toca para la música</span></button><a id="idioma" href="/ver/invitacion-de-15-anos-azul-noche?lang=en" hreflang="en" aria-label="View in English"><span class="ya">ES</span><i aria-hidden="true"></i><span>EN</span></a>
+<div id="yt-holder" style="position:fixed;left:0;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;z-index:-1" aria-hidden="true"><div id="ytplayer"></div></div><script>(function(){var y=window.__iyYT={api:false,al:null,ya:false,cargar:function(){if(y.ya)return;y.ya=true;var d=document.getElementById("ytplayer"),f=document.createElement("iframe");f.id="ytplayer";f.width=220;f.height=124;f.title="";f.tabIndex=-1;f.setAttribute("allow","autoplay; encrypted-media");f.setAttribute("loading","lazy");f.referrerPolicy="strict-origin-when-cross-origin";f.src="https://www.youtube.com/embed/Pzkl9aGQd5s?enablejsapi=1&controls=0&loop=1&playlist=Pzkl9aGQd5s&playsinline=1&rel=0&origin="+encodeURIComponent(location.origin);if(d&&d.parentNode)d.parentNode.replaceChild(f,d);window.onYouTubeIframeAPIReady=function(){y.api=true;if(y.al)y.al()};var s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";s.async=true;s.onerror=function(){y.mal=true;if(y.al)y.al()};document.head.appendChild(s)}};y.cargar()})()</script><style>#musica .mu-off{display:none}#musica:not(.sonando) .mu-on{display:none}#musica:not(.sonando) .mu-off{display:block}#musica .mu-tip{position:absolute;right:calc(100% + 10px);top:50%;transform:translateY(-50%);white-space:nowrap;font:600 12px/1 system-ui,sans-serif;letter-spacing:.02em;text-transform:none;padding:9px 12px;border-radius:30px;background:#fff;color:#3a2a30;box-shadow:0 6px 18px rgba(0,0,0,.18);opacity:0;visibility:hidden;transition:opacity .4s ease,visibility .4s}#musica.espera .mu-tip{opacity:1;visibility:visible}#musica.espera{animation:muLlama 1.8s ease-in-out infinite}@keyframes muLlama{0%,100%{transform:none}50%{transform:translateY(-4px) scale(1.06)}}#musica .mu-onda{animation:muOnda 1.4s ease-in-out infinite;transform-origin:center}#musica .mu-onda.b{animation-delay:.35s}@keyframes muOnda{0%,100%{opacity:.25}50%{opacity:1}}@media (prefers-reduced-motion:reduce){#musica.espera,#musica .mu-onda{animation:none}}</style><button id="musica" type="button" aria-label="Pausar o reanudar la música" aria-pressed="false" title="Música"><svg class="mu-on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l8-1.4"/><circle cx="6" cy="18" r="3"/><path class="mu-onda" d="M17.5 8.5a4 4 0 0 1 0 5"/><path class="mu-onda b" d="M20 6.5a7 7 0 0 1 0 9"/></svg><svg class="mu-off" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path d="M3 3l18 18"/></svg><span class="mu-tip">Toca para la música</span></button>
 <main class="lienzo">
   <div class="escenario" id="cuadro">
     <canvas id="estrellas" aria-hidden="true"></canvas>
@@ -288,7 +284,7 @@ body #musica.espera .mu-tip{animation:tipva .7s ease 6s forwards}@keyframes tipv
       <div id="confirmar"><h2 class="tit-d">¿Bailas conmigo esta noche?</h2>
         <p class="txt plazo">Confirma antes del 6 de marzo</p>        <p class="caja-b"><a class="btn" id="rsvpEnlace" href="https://wa.me/573000000000?text=%C2%A1Hola%21%20Confirmo%20mi%20asistencia%20a%20los%20XV%20de%20Hanna" target="_blank" rel="noopener">Confirmar asistencia</a></p></div>
       <p class="cita">Te espero antes de las doce</p><p class="nombre" data-cabe>Hanna</p>
-      <footer class="pie">Invitación digital de <a href="https://invitacionya.com" target="_blank" rel="noopener">invitacionya.com</a></footer>
+      
     </section>
   </div>
   <canvas id="cf" aria-hidden="true"></canvas>
@@ -306,13 +302,6 @@ body #musica.espera .mu-tip{animation:tipva .7s ease 6s forwards}@keyframes tipv
   function mez(a, b, k){ return a + (b - a) * k; }
   function azar(n){ var x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
 
-  function idiomaJunto(){          /* el ES|EN va a la derecha del botón de volver de la demo */
-    var dv = $('iyDemoVolver'); if (!dv || !$('idioma')) return;
-    var p = function(){ var q = dv.getBoundingClientRect(); docE.style.setProperty('--dv-r', (q.width && q.top < 40 ? Math.ceil(q.right + 8) : 0) + 'px'); };
-    p(); if (window.ResizeObserver) new ResizeObserver(p).observe(dv);
-    dv.addEventListener('transitionend', p); window.addEventListener('resize', p);
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', idiomaJunto); else idiomaJunto();
 
   /* el nombre: en un renglón, del tamaño que quepa; si es largo, en dos */
   function caber(el){
@@ -1276,263 +1265,6 @@ document.addEventListener('click', function(ev){
 function iniciar(){ if (G.tipo === 'lista' || G.nUrl) pintarSaludo(); pintarEstado(); cargar(); }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
 })();</script>
-<style>.iy-larga{overflow-wrap:anywhere;word-break:break-word}</style><script>/* arreglos-crear P2: enlaces y números largos se parten */(function(){var R=/\S{16,}/g,S=/[\d\/.:@_=?&]/,X=/^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|OPTION|TITLE|INPUT|SELECT|svg|text|tspan)$/;function largo(t){return t.length>=24||S.test(t);}function partir(raiz){if(!raiz||!document.createTreeWalker)return;var tw=document.createTreeWalker(raiz,4,null),n,cola=[];while((n=tw.nextNode())){var v=n.nodeValue;if(v.length<16||!/\S{16,}/.test(v))continue;var p=n.parentNode;if(!p||p.nodeType!==1||X.test(p.nodeName)||p.classList.contains("iy-larga")||p.closest("[contenteditable],svg"))continue;cola.push(n);}cola.forEach(function(n){var v=n.nodeValue,m,ult=0,fr=null;R.lastIndex=0;while((m=R.exec(v))){if(!largo(m[0]))continue;var ws=getComputedStyle(n.parentNode).whiteSpace;if(ws==="nowrap"||ws==="pre")return;fr=fr||document.createDocumentFragment();if(m.index>ult)fr.appendChild(document.createTextNode(v.slice(ult,m.index)));var s=document.createElement("span");s.className="iy-larga";s.textContent=m[0];fr.appendChild(s);ult=m.index+m[0].length;}if(!fr)return;if(ult<v.length)fr.appendChild(document.createTextNode(v.slice(ult)));n.parentNode.replaceChild(fr,n);});}try{partir(document.body);}catch(e){}})();</script><a id="iyDemoVolver" href="/crear/#d-cenicienta-noche" aria-label="Ver más diseños"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg><span>Ver más diseños</span></a>
-<div id="iyDemoCta" role="region" aria-label="Crea tu invitación">
-  <a class="iyc-main" href="/crear/editor.php?tpl=cenicienta-noche&amp;desde=demo"><span class="iyc-t">Usar este diseño</span><span class="iyc-p">Lista en 15 minutos · <span data-precio>$89.000</span></span></a>
-  <a class="iyc-mas" href="/crear/#d-cenicienta-noche"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Ver más<br>diseños</span></a>
-</div>
-<div id="iyDemoAviso" role="status" aria-live="polite"></div>
-<style>
-#iyDemoCta{display:none;position:fixed;left:50%;bottom:0;z-index:400;width:100%;max-width:560px;box-sizing:border-box;
-  align-items:stretch;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));margin:0;
-  background:#1c0e18;border-radius:18px 18px 0 0;box-shadow:inset 0 1px 0 rgba(243,227,195,.3);   /* demo-barra 2026-12-09: opaca, sin sombra, filo dorado */
-  transform:translate(-50%,120%);transition:transform .45s cubic-bezier(.2,.8,.2,1);
-  font:500 15px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;letter-spacing:normal;text-transform:none;text-align:center}
-html.iy-cta-on #iyDemoCta{display:flex}
-#iyDemoCta.ver{transform:translate(-50%,0)}
-#iyDemoCta a{display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:48px;margin:0;border-radius:999px;
-  text-decoration:none;text-transform:none;letter-spacing:normal;-webkit-tap-highlight-color:transparent}
-#iyDemoCta .iyc-main{flex:1 1 auto;flex-direction:column;gap:1px;padding:6px 14px;
-  background:linear-gradient(180deg,#f2da9e,#d3a24e);color:#2b1220;font:700 15px/1.15 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-  box-shadow:0 4px 14px rgba(211,162,78,.35),inset 0 1px 0 rgba(255,255,255,.55)}
-#iyDemoCta .iyc-t{display:block}
-#iyDemoCta .iyc-p{display:block;font:600 12.5px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;opacity:.8;white-space:nowrap}
-#iyDemoCta .iyc-mas{flex:0 0 auto;gap:6px;padding:4px 12px;border:1px solid rgba(243,227,195,.45);background:transparent;color:#f3e3c3;
-  font:600 11.5px/1.15 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;text-align:left}
-#iyDemoCta .iyc-mas svg{width:16px;height:16px;flex:0 0 16px;display:block}
-#iyDemoCta .iyc-mas span{display:block}
-#iyDemoAviso{position:fixed;left:50%;bottom:calc(var(--iy-cta-h,0px) + 14px);z-index:401;width:calc(100% - 32px);max-width:420px;box-sizing:border-box;
-  padding:12px 16px;border-radius:14px;background:#fff;color:#2b1220;box-shadow:0 10px 30px rgba(0,0,0,.3);
-  font:500 14px/1.4 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;text-align:center;letter-spacing:normal;text-transform:none;
-  opacity:0;visibility:hidden;transform:translate(-50%,8px);transition:opacity .25s,transform .25s,visibility .25s;pointer-events:none}
-#iyDemoAviso.ver{opacity:1;visibility:visible;transform:translate(-50%,0)}
-html.iy-cta-on #musica,html.iy-cta-on #music,html.iy-cta-on #music-toggle{bottom:calc(var(--iy-cta-h,76px) + 12px)!important}
-@media (prefers-reduced-motion:reduce){#iyDemoCta,#iyDemoAviso{transition:none}}
-#iyDemoVolver{position:fixed;top:calc(10px + env(safe-area-inset-top));left:10px;right:auto;bottom:auto;z-index:2147482000;
-  display:inline-flex;flex-direction:row;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;
-  width:auto;min-width:34px;max-width:calc(100vw - 20px);height:34px;min-height:0;max-height:none;margin:0;padding:0 13px 0 9px;
-  border:1px solid rgba(243,227,195,.35);border-radius:999px;background:rgba(28,14,24,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
-  color:#f3e3c3;font:600 12.5px/1 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;
-  text-decoration:none;text-shadow:none;text-align:left;text-indent:0;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.18);
-  transform:none;filter:none;float:none;outline-offset:2px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
-  -webkit-user-select:none;user-select:none;pointer-events:auto;
-  animation:iyDemoVolverIn .4s ease .4s both;transition:padding .3s ease,gap .3s ease}
-#iyDemoVolver::before{content:none}
-#iyDemoVolver::after{content:"";position:absolute;top:-6px;right:-6px;bottom:-6px;left:-6px;display:block;background:none;border:0;border-radius:999px}
-#iyDemoVolver svg{display:block;flex:0 0 18px;width:18px;height:18px;margin:0;padding:0;fill:none;stroke:currentColor;filter:none}
-#iyDemoVolver span{display:block;overflow:hidden;max-width:16em;margin:0;padding:0;color:inherit;font:inherit;letter-spacing:normal;text-transform:none;
-  text-shadow:none;background:none;border:0;opacity:1;transition:max-width .3s ease,opacity .2s ease}
-#iyDemoVolver:hover,#iyDemoVolver:focus,#iyDemoVolver:active,#iyDemoVolver:visited{color:#f3e3c3;text-decoration:none;background:rgba(28,14,24,.62)}
-html.iy-cta-on #iyDemoVolver,#iyDemoVolver.iy-dv-corto{padding:0;gap:0}
-html.iy-cta-on #iyDemoVolver span,#iyDemoVolver.iy-dv-corto span{max-width:0;opacity:0}
-#iyDemoVolver.iy-dv-bajo{top:calc(54px + env(safe-area-inset-top))}
-@media (min-width:900px){
-  #iyDemoVolver{top:calc(16px + env(safe-area-inset-top));left:16px;height:40px;min-width:40px;padding:0 16px 0 12px;gap:7px;font-size:14px}
-  #iyDemoVolver svg{flex-basis:20px;width:20px;height:20px}
-  #iyDemoVolver.iy-dv-bajo{top:calc(64px + env(safe-area-inset-top))}
-}
-@media (min-width:1100px){
-  html.iy-cta-on #iyDemoVolver:not(.iy-dv-corto){padding:0 16px 0 12px;gap:7px}
-  html.iy-cta-on #iyDemoVolver:not(.iy-dv-corto) span{max-width:16em;opacity:1}
-}
-@keyframes iyDemoVolverIn{from{opacity:0;visibility:hidden}to{opacity:1;visibility:visible}}
-@media (prefers-reduced-motion:reduce){#iyDemoVolver{animation-duration:.01s;transition:none}#iyDemoVolver span{transition:none}}
-</style>
-<script>
-(function(){
-  'use strict';
-  var bar = document.getElementById('iyDemoCta'), aviso = document.getElementById('iyDemoAviso');
-  if (!bar) return;
-  var C = {"portada":"portada","abierta":"fuera","en":false,"precios":{"cop":"$89.000","mxn":"$589 MXN","usd":"US$29","eur":"29 €","brl":"R$ 129,90"},"gratis":false,"wa":"573000000000","txtWa":"En tu invitación, este botón abre TU WhatsApp con la confirmación de cada invitado.","tpl":"cenicienta-noche","mas":"/crear/#d-cenicienta-noche","br":"^(America\\/Sao_Paulo|America\\/Bahia|America\\/Fortaleza|America\\/Recife|America\\/Belem|America\\/Maceio|America\\/Araguaina|America\\/Manaus|America\\/Cuiaba|America\\/Campo_Grande|America\\/Porto_Velho|America\\/Boa_Vista|America\\/Rio_Branco|America\\/Eirunepe|America\\/Santarem|America\\/Noronha)$","pt":false,"ue":[["ES","España","🇪🇸",21,"^(Europe\\/Madrid)$"],["ES-IC","España (Canarias)","🇪🇸",0,"^(Atlantic\\/Canary)$"],["ES-CE","España (Ceuta y Melilla)","🇪🇸",0,"^(Africa\\/Ceuta)$"],["PT","Portugal","🇵🇹",23,"^(Europe\\/Lisbon|Atlantic\\/Madeira|Atlantic\\/Azores)$"],["FR","Francia","🇫🇷",20,"^(Europe\\/Paris)$"],["IT","Italia","🇮🇹",22,"^(Europe\\/Rome)$"],["DE","Alemania","🇩🇪",19,"^(Europe\\/Berlin|Europe\\/Busingen)$"],["NL","Países Bajos","🇳🇱",21,"^(Europe\\/Amsterdam)$"],["BE","Bélgica","🇧🇪",21,"^(Europe\\/Brussels)$"],["IE","Irlanda","🇮🇪",23,"^(Europe\\/Dublin)$"],["AT","Austria","🇦🇹",20,"^(Europe\\/Vienna)$"],["LU","Luxemburgo","🇱🇺",17,"^(Europe\\/Luxembourg)$"],["GR","Grecia","🇬🇷",24,"^(Europe\\/Athens)$"],["CY","Chipre","🇨🇾",19,"^(Asia\\/Nicosia|Asia\\/Famagusta|Europe\\/Nicosia)$"],["MT","Malta","🇲🇹",18,"^(Europe\\/Malta)$"],["FI","Finlandia","🇫🇮",25.5,"^(Europe\\/Helsinki|Europe\\/Mariehamn)$"],["SE","Suecia","🇸🇪",25,"^(Europe\\/Stockholm)$"],["DK","Dinamarca","🇩🇰",25,"^(Europe\\/Copenhagen)$"],["PL","Polonia","🇵🇱",23,"^(Europe\\/Warsaw)$"],["CZ","Chequia","🇨🇿",21,"^(Europe\\/Prague)$"],["SK","Eslovaquia","🇸🇰",23,"^(Europe\\/Bratislava)$"],["HU","Hungría","🇭🇺",27,"^(Europe\\/Budapest)$"],["SI","Eslovenia","🇸🇮",22,"^(Europe\\/Ljubljana)$"],["HR","Croacia","🇭🇷",25,"^(Europe\\/Zagreb)$"],["RO","Rumanía","🇷🇴",21,"^(Europe\\/Bucharest)$"],["BG","Bulgaria","🇧🇬",20,"^(Europe\\/Sofia)$"],["EE","Estonia","🇪🇪",24,"^(Europe\\/Tallinn)$"],["LV","Letonia","🇱🇻",21,"^(Europe\\/Riga)$"],["LT","Lituania","🇱🇹",21,"^(Europe\\/Vilnius)$"]],"eur":29,"tVolverLista":"Volver a los diseños","tVolver":"Volver","tMas":"Ver más diseños"};
-  var dentro = true;
-  try { dentro = window.top !== window.self; } catch (e) { dentro = true; }
-  /* Dentro de un iframe (vista previa del editor) o abierta desde el editor («Ver demo»): sin barra */
-  var desdeEditor = /\/crear\/editor\.php/.test(document.referrer || '');
-  if (dentro || desdeEditor) { bar.parentNode.removeChild(bar); bar = null; }
-
-  /* Volver: al listado de donde vino (mismo diseño), a la página anterior del sitio, o al catálogo en este diseño */
-  var volver = document.getElementById('iyDemoVolver');
-  if (volver && (dentro || desdeEditor || navigator.webdriver)) { volver.parentNode.removeChild(volver); volver = null; }
-  var ref = null;
-  try { ref = document.referrer ? new URL(document.referrer) : null; } catch (e) { ref = null; }
-  var mismo = !!(ref && ref.origin === location.origin);
-  var rp = mismo ? ref.pathname : '';
-  /* listado = catálogo, portada en inglés, páginas de ocasión, anuncio, índice de diseños y «elige tu diseño»; una ficha
-     (/disenos/<slug>), una entrada del blog u otra muestra son una sola página: ahí dice «Volver» */
-  var listado = mismo && (/^\/(crear\/(index\.php)?|en\/)$/.test(rp) ||
-    (!/^\/(ver|blog|en\/preview)\//.test(rp) && !/^\/(mx\/)?disenos\/[^\/]/.test(rp) && /invitacion|invitation|anuncio|disenos|tarjeta|save-the-date|elige-tu-diseno/.test(rp)));
-  var destino = mismo ? ref.href.split('#')[0] + (/^\/crear\/(index\.php)?$/.test(rp) ? '#d-' + C.tpl : '') : C.mas;
-  var largo0 = history.length, tRespaldo = 0, revisarAbierta = function(){}, apartarIdioma = function(){};
-  function parar(){ clearTimeout(tRespaldo); tRespaldo = 0; }
-  function irAtras(ev){
-    if (!mismo) return;                       /* sin referencia u otro sitio: enlace normal (su href) */
-    if (ev) ev.preventDefault();
-    parar();
-    if (history.length <= 1) { location.replace(destino); return; }   /* la abrieron en otra pestaña */
-    var extra = Math.max(0, history.length - largo0);                  /* enlaces #… de la muestra */
-    window.addEventListener('beforeunload', parar);
-    tRespaldo = setTimeout(function(){ tRespaldo = 0; location.replace(destino); }, window.navigation ? 800 : 2000);
-    history.go(-(1 + extra));
-  }
-  /* La vuelta ya arrancó: con internet lento la página anterior puede tardar más de 800 ms en llegar y el respaldo la cortaría */
-  try { if (window.navigation) navigation.addEventListener('navigate', function(e){ if (tRespaldo && e.navigationType === 'traverse' && !e.canIntercept) parar(); }); } catch (e) {}
-  /* Solo cambió el #… (seguimos en la muestra): al destino de una vez */
-  window.addEventListener('popstate', function(){ if (tRespaldo) { parar(); location.replace(destino); } });
-  window.addEventListener('pagehide', parar);
-  if (volver) {
-    var tv = listado ? C.tVolverLista : (mismo ? C.tVolver : C.tMas), sp = volver.querySelector('span');
-    if (sp) sp.textContent = tv;
-    volver.setAttribute('aria-label', tv);
-    if (mismo) volver.setAttribute('href', destino);
-    /* que el toque no llegue a la portada (muchas abren con un toque en cualquier parte) */
-    var cortar = function(ev){ ev.stopPropagation(); };
-    volver.addEventListener('pointerdown', cortar);
-    volver.addEventListener('touchstart', cortar, {passive: true});
-    volver.addEventListener('mousedown', cortar);
-    volver.addEventListener('click', function(ev){ ev.stopPropagation(); irAtras(ev); });
-    /* Si en esta portada la pastilla tapa un texto (varias ponen «Mis XV años» o «Nos casamos» arriba), queda en flecha sola;
-       si aun así lo tapa (el texto está pegado a la esquina), la flecha baja un poco. Se mira al aparecer y otra vez cuando ya
-       cargaron las fuentes; solo los textos de la portada. */
-    var tapaTexto = function(raiz, fuera, l, t, r, b){
-      var tw = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT, null), n, rg = document.createRange(), el, er, rs, k, q, cs;
-      while ((n = tw.nextNode())) {
-        if (!/\S/.test(n.nodeValue)) continue;
-        el = n.parentElement;
-        if (!el || volver.contains(el) || (bar && bar.contains(el)) || (fuera && fuera.contains(el)) || /^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE)$/.test(el.tagName)) continue;
-        er = el.getBoundingClientRect();
-        if (er.bottom < t || er.top > b || er.right < l || er.left > r) continue;
-        rg.selectNodeContents(n); rs = rg.getClientRects();
-        for (k = 0; k < rs.length; k++) {
-          q = rs[k];
-          if (q.right > l && q.left < r && q.bottom > t && q.top < b) {
-            cs = getComputedStyle(el);
-            if (cs.visibility !== 'hidden' && cs.display !== 'none') return true;
-          }
-        }
-      }
-      return false;
-    };
-    var anchoPastilla = 0;
-    var revisarTexto = function(){
-      if (!volver || volver.classList.contains('iy-dv-bajo') || portadaVisible() === false) return;
-      var R = volver.getBoundingClientRect(), raiz = document.getElementById(C.portada) || document.body;
-      if (!R.width) return;
-      var l = R.left - 4, t = R.top - 4, b = R.bottom + 4, corto = volver.classList.contains('iy-dv-corto');
-      if (!corto && !anchoPastilla) anchoPastilla = R.width;
-      if (!corto && tapaTexto(raiz, null, l, t, R.right + 4, b)) { volver.classList.add('iy-dv-corto'); corto = true; }
-      if (corto && tapaTexto(raiz, null, l, t, R.left + R.height + 4, b)) volver.classList.add('iy-dv-bajo');   /* flecha sola = círculo del alto */
-    };
-    /* Pantalla ancha (desde 1100 px): con la invitación abierta la pastilla conserva el texto (hay espacio a los lados de la
-       columna), salvo que ahí tape un texto de la invitación: entonces flecha sola. Se mide justo antes de abrir la barra. */
-    revisarAbierta = function(){
-      if (!volver || volver.classList.contains('iy-dv-corto') || window.innerWidth < 1100) return;
-      var R = volver.getBoundingClientRect();
-      if (!R.width) return;
-      if (tapaTexto(document.body, document.getElementById(C.portada), R.left - 4, R.top - 4, R.left + Math.max(anchoPastilla, R.width) + 4, R.bottom + 4)) volver.classList.add('iy-dv-corto');
-    };
-    setTimeout(revisarTexto, 350);
-    setTimeout(revisarTexto, 1600);
-    /* 2026-12-09 (pedido: no se veía el ES): en los diseños bilingües el ES|EN también va arriba a la izquierda y la flecha lo tapaba;
-       se corre a la derecha de la flecha. Se mide cada vez: en la portada va en otro sitio. */
-    apartarIdioma = function(){
-      var I = document.getElementById('idioma');
-      if (!I || !volver) return;
-      I.style.marginLeft = '';
-      var R = volver.getBoundingClientRect(), Q = I.getBoundingClientRect();
-      if (!R.width || !Q.width) return;
-      var cerrada = portadaVisible() === true;
-      if (cerrada && !volver.classList.contains('iy-dv-corto') && R.right + 4 > Q.left && R.bottom > Q.top && R.top < Q.bottom) { volver.classList.add('iy-dv-corto'); }
-      var fin = R.left + ((volver.classList.contains('iy-dv-corto') || (!cerrada && window.innerWidth < 1100)) ? R.height : R.width) + 8;
-      if (Q.left < fin && Q.right > R.left && R.bottom > Q.top && R.top < Q.bottom) I.style.marginLeft = Math.ceil(fin - Q.left) + 'px';
-    };
-    [350, 1600, 3200].forEach(function(t){ setTimeout(function(){ apartarIdioma(); }, t); });
-    window.addEventListener('resize', function(){ apartarIdioma(); });
-    try { new MutationObserver(function(){ apartarIdioma(); setTimeout(apartarIdioma, 450); }).observe(document.body, {attributes: true, attributeFilter: ['class']}); } catch (e) {}
-  }
-  if (bar) { var masBar = bar.querySelector('.iyc-mas'); if (masBar) masBar.addEventListener('click', irAtras); }
-
-  /* El «Confirmar por WhatsApp» de la demo va al número de muestra: avisar en vez de abrir un chat falso */
-  var avisoT = 0;
-  document.addEventListener('click', function(ev){
-    var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
-    if (!a) return;
-    var href = a.getAttribute('href') || '';
-    if (href.indexOf(C.wa) < 0 || !/wa\.me|whatsapp\.com/.test(href)) return;
-    ev.preventDefault();
-    if (!aviso) return;
-    aviso.textContent = C.txtWa;
-    aviso.classList.add('ver');
-    clearTimeout(avisoT);
-    avisoT = setTimeout(function(){ aviso.classList.remove('ver'); }, 4500);
-    mostrar();
-  }, true);
-  if (!bar) return;
-
-  /* Moneda: la misma que el editor le mostrará a una invitación nueva (monedaEditor) */
-  if (!C.gratis) {
-    var m = C.en ? 'usd' : 'cop';
-    if (!C.en) { try { var z = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; if (z && z !== 'America/Bogota') m = /^(America\/(Mexico_City|Cancun|Merida|Monterrey|Matamoros|Chihuahua|Ciudad_Juarez|Ojinaga|Mazatlan|Bahia_Banderas|Hermosillo|Tijuana|Ensenada|Santa_Isabel)|Mexico\/(General|BajaNorte|BajaSur))$/.test(z) ? 'mxn' : 'usd'; } catch (e) {} }
-    if (m === 'usd' && C.eur > 0) { try { var zU = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; for (var iU = 0; iU < C.ue.length; iU++) if (new RegExp(C.ue[iU][4]).test(zU)) {   /* 2026-12-03 (euros-europa) · 2026-12-04 (en-europa-euros): también en inglés («€18.15») */
-      var cU = Math.round(C.eur * (100 + C.ue[iU][3])); m = 'eur'; C.precios.eur = C.en ? '€' + String(Math.floor(cU / 100)).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (cU % 100 ? '.' + ('0' + cU % 100).slice(-2) : '')
-        : String(Math.floor(cU / 100)).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + (cU % 100 ? ',' + ('0' + cU % 100).slice(-2) : '') + '\u00a0€'; break; } } catch (e) {} }
-    try { if (C.pt || new RegExp(C.br).test(Intl.DateTimeFormat().resolvedOptions().timeZone || '')) m = 'brl'; } catch (e) {}   /* 2026-12-04 (brasil-f1a) */
-    var p = bar.querySelector('[data-precio]');
-    if (p && C.precios[m]) p.textContent = C.precios[m];
-  }
-
-  var visto = false, base = null, iv = 0, abiertaDesde = 0, off = 0, extra = 0, vvT = 0;
-  function medir(){
-    if (!bar) return;
-    var h = bar.offsetHeight;
-    document.documentElement.style.setProperty('--iy-cta-h', (h + off) + 'px');
-    if (base === null) base = parseFloat(getComputedStyle(document.body).paddingBottom) || 0;
-    document.body.style.paddingBottom = (base + h + extra) + 'px';
-  }
-  /* Si la plantilla desborda a lo ancho, el celular agranda el viewport y lo fijo con bottom:0
-     queda por debajo de la pantalla (bodas a 430 px: 29 px). Se sube lo que falte. */
-  function ajustarVV(){
-    vvT = 0;
-    var vv = window.visualViewport, o = 0, x = 0;
-    if (!vv || !bar) return;
-    if (Math.abs(vv.scale - 1) < 0.01) {
-      x = Math.round(window.innerHeight - vv.height); if (x < 2 || x > 300) x = 0;      /* lo que sobra de alto: va al padding */
-      o = Math.max(0, Math.min(x, Math.round(x - vv.offsetTop)));                       /* lo que queda tapado ahora: sube la barra */
-    }
-    if (o !== off || x !== extra) { off = o; extra = x; bar.style.bottom = o + 'px'; medir(); }
-  }
-  function mostrar(){
-    if (visto || !bar) return;
-    visto = true; clearInterval(iv);
-    try { revisarAbierta(); } catch (e) {}
-    document.documentElement.classList.add('iy-cta-on');
-    apartarIdioma(); setTimeout(apartarIdioma, 450);
-    ajustarVV();
-    medir();
-    requestAnimationFrame(function(){ requestAnimationFrame(function(){ bar.classList.add('ver'); }); });
-    window.addEventListener('resize', function(){ ajustarVV(); medir(); });
-    if (window.visualViewport) {
-      var pedir = function(){ if (!vvT) vvT = requestAnimationFrame(ajustarVV); };
-      window.visualViewport.addEventListener('resize', pedir);
-      window.visualViewport.addEventListener('scroll', pedir);
-    }
-  }
-  /* ¿Sigue la portada a la vista? null = esta plantilla no tiene portada */
-  function portadaVisible(){
-    var el = document.getElementById(C.portada);
-    if (!el) return null;
-    if (el.classList.contains(C.abierta)) return false;
-    var cs = getComputedStyle(el);
-    return !(cs.display === 'none' || cs.visibility === 'hidden');
-  }
-  function revisar(){
-    var v = portadaVisible();
-    if (v === true) { abiertaDesde = 0; return; }
-    if (!abiertaDesde) { abiertaDesde = Date.now(); return; }
-    /* abierta (o sin portada): deja ver la apertura y luego aparece */
-    if (Date.now() - abiertaDesde >= (v === null ? 1500 : 1400)) mostrar();
-  }
-  iv = setInterval(revisar, 400);
-  revisar();
-})();
-</script></body>
+<style>.iy-larga{overflow-wrap:anywhere;word-break:break-word}</style><script>/* arreglos-crear P2: enlaces y números largos se parten */(function(){var R=/\S{16,}/g,S=/[\d\/.:@_=?&]/,X=/^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|OPTION|TITLE|INPUT|SELECT|svg|text|tspan)$/;function largo(t){return t.length>=24||S.test(t);}function partir(raiz){if(!raiz||!document.createTreeWalker)return;var tw=document.createTreeWalker(raiz,4,null),n,cola=[];while((n=tw.nextNode())){var v=n.nodeValue;if(v.length<16||!/\S{16,}/.test(v))continue;var p=n.parentNode;if(!p||p.nodeType!==1||X.test(p.nodeName)||p.classList.contains("iy-larga")||p.closest("[contenteditable],svg"))continue;cola.push(n);}cola.forEach(function(n){var v=n.nodeValue,m,ult=0,fr=null;R.lastIndex=0;while((m=R.exec(v))){if(!largo(m[0]))continue;var ws=getComputedStyle(n.parentNode).whiteSpace;if(ws==="nowrap"||ws==="pre")return;fr=fr||document.createDocumentFragment();if(m.index>ult)fr.appendChild(document.createTextNode(v.slice(ult,m.index)));var s=document.createElement("span");s.className="iy-larga";s.textContent=m[0];fr.appendChild(s);ult=m.index+m[0].length;}if(!fr)return;if(ult<v.length)fr.appendChild(document.createTextNode(v.slice(ult)));n.parentNode.replaceChild(fr,n);});}try{partir(document.body);}catch(e){}})();</script>
+</body>
 </html>
