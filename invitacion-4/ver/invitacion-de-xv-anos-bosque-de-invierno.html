@@ -6,7 +6,7 @@
 <title>Invitación de XV años Bosque de Invierno · muestra en vivo</title>
 <meta name="description" content="Toca el sello y entra al bosque de invierno. Lunes 22 de Febrero de 2027.">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0A1733">
+<meta name="theme-color" content="#1746B8">
 <meta property="og:title" content="Invitación de XV años Bosque de Invierno">
 <meta property="og:description" content="Toca el sello y entra al bosque de invierno. Lunes 22 de Febrero de 2027. Toca para abrir la invitación.">
 <meta property="og:image" content="https://invitacionya.com/crear/assets/og/bosque-invierno.jpg?v=1796235116">
@@ -20,7 +20,7 @@
 <link rel="preload" as="image" href="../crear/assets/temas/bosque-invierno/intro-poster.webp?v=1794750784" fetchpriority="high"><style>
 @font-face{font-family:'Amper';font-weight:400;font-display:swap;src:url('../crear/assets/fuentes/pinyonscript-v24-6xKpdSJbL9-e9LuoeQiDRQR8WOXaOqTimDc.woff2') format('woff2');unicode-range:U+0026}
 :root{
-  --marino:#0A1733;--tinta:#1A2B5B;--oro1:#f7e6ad;--oro2:#C99A42;--oro3:#f1d189;--col:min(100vw,480px);
+  --marino:#0A1733;--tinta:#1746B8;--oro1:#F4F6FA;--oro2:#AAB4C5;--oro3:#C9D2E0;--col:min(100vw,480px);
   --f-display:'Cinzel',Georgia,serif;--f-script:'Amper','Pinyon Script',cursive;--f-body:'Cormorant Garamond',Georgia,serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -55,7 +55,7 @@ img{display:block;max-width:none;-webkit-user-drag:none;user-select:none}
 #entrada .desliza{display:none}
 #entrada .dedo,#entrada .onda{position:absolute;left:0;top:0;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;pointer-events:none;opacity:0}
 #entrada .dedo{background:radial-gradient(circle,rgba(255,255,255,.55) 0,rgba(255,255,255,.28) 45%,rgba(255,255,255,0) 70%);box-shadow:0 0 0 2px rgba(255,255,255,.55)}
-#entrada .onda{box-shadow:0 0 0 2px rgba(255,246,220,.8)}
+#entrada .onda{box-shadow:0 0 0 2px rgba(231,236,244,.8)}
 
 /* ---- el BOSQUE: cielo de los lados (pantallas anchas) y el bosque del medio en un lienzo fijo ---- */
 #cielo{position:fixed;inset:0;background:var(--marino) url('../crear/assets/temas/bosque-invierno/estrellas.webp?v=1794744960') 0 0/512px 512px repeat;z-index:0;pointer-events:none}
@@ -75,8 +75,8 @@ html.ancha #bosque,html.ancha .fondo-ext{-webkit-mask-image:linear-gradient(90de
 .tinta{color:var(--tinta)}
 .blanco{color:#f3f5fb;text-shadow:0 1px 2px rgba(4,12,34,.55)}
 .oro{background:linear-gradient(180deg,var(--oro1) 8%,var(--oro2) 55%,var(--oro3) 92%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
-.oro.osc{background-image:linear-gradient(180deg,#d9b061 5%,#a8792a 55%,#c99a42 95%)}
-.oro.osc2{background-image:linear-gradient(180deg,#b98a35 5%,#7f5a1c 55%,#a57a2c 95%)}
+.oro.osc{background-image:linear-gradient(180deg,#DCE3EE 5%,#8290A6 55%,#AAB4C5 95%)}
+.oro.osc2{background-image:linear-gradient(180deg,#C5CEDB 5%,#7E8AA0 55%,#9AA6B8 95%)}
 .num,.hora,.dia{font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1}
 .hora{font-weight:600;letter-spacing:.03em}
 .mis{font-weight:500;letter-spacing:.03em}
@@ -86,9 +86,9 @@ html.ancha #bosque,html.ancha .fondo-ext{-webkit-mask-image:linear-gradient(90de
 .formal{letter-spacing:.42em;text-indent:.42em}
 .ini{font-family:var(--f-body);font-weight:600;letter-spacing:.02em;line-height:1}
 a.txt{text-decoration:none;cursor:pointer}
-a.txt:focus-visible,button.txt:focus-visible{outline:1px solid rgba(201,154,66,.8);outline-offset:3px;border-radius:6px}
+a.txt:focus-visible,button.txt:focus-visible{outline:1px solid rgba(170,180,197,.8);outline-offset:3px;border-radius:6px}
 /* títulos en letra: la inicial caligráfica grande y el resto en versalitas, como los títulos pintados */
-.tit{font-family:var(--f-display);font-weight:500;letter-spacing:.07em;text-transform:uppercase;line-height:1.02;--banda:linear-gradient(105deg,rgba(255,255,255,0) 42%,rgba(255,247,222,.95) 50%,rgba(255,255,255,0) 58%);background-image:var(--banda),var(--base);background-size:260% 100%,100% 100%;background-position:var(--bx,160%) 0,0 0;background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.tit{font-family:var(--f-display);font-weight:500;letter-spacing:.07em;text-transform:uppercase;line-height:1.02;--banda:linear-gradient(105deg,rgba(255,255,255,0) 42%,rgba(231,236,244,.95) 50%,rgba(255,255,255,0) 58%);background-image:var(--banda),var(--base);background-size:260% 100%,100% 100%;background-position:var(--bx,160%) 0,0 0;background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 .tit::first-letter{font-family:'Pinyon Script',cursive;font-size:2.25em;line-height:.6;letter-spacing:0;text-transform:none;padding-right:.04em}
 .tit.oro{--base:linear-gradient(180deg,var(--oro1) 8%,var(--oro2) 52%,var(--oro3) 90%);background-image:var(--banda),var(--base)}
 .tit.tinta-t{--base:linear-gradient(var(--tinta),var(--tinta))}
@@ -96,8 +96,8 @@ a.txt:focus-visible,button.txt:focus-visible{outline:1px solid rgba(201,154,66,.
 /* el relleno de arriba y abajo deja dentro de la caja los rizos de la inicial (el degradado solo pinta dentro de la caja) */
 .txt.tit{padding:.5em 0}
 .flujo .tit{padding:.5em 0;margin:-.5em 0}
-.divisor{position:absolute;left:calc((.5 - var(--w) / 2) * 100%);width:calc(var(--w) * 100%);top:calc(var(--y) * 100%);height:1px;background:linear-gradient(90deg,rgba(201,154,66,0),#d8b46a 30%,#f6e3a6 50%,#d8b46a 70%,rgba(201,154,66,0))}
-.divisor::after{content:'';position:absolute;left:50%;top:50%;width:.55em;height:.55em;font-size:calc(.022 * 100cqw);transform:translate(-50%,-50%) rotate(45deg);background:linear-gradient(135deg,#fff3cf,#c99a42);box-shadow:0 0 6px rgba(255,226,160,.7)}
+.divisor{position:absolute;left:calc((.5 - var(--w) / 2) * 100%);width:calc(var(--w) * 100%);top:calc(var(--y) * 100%);height:1px;background:linear-gradient(90deg,rgba(170,180,197,0),#D7DEEA 30%,#f6e3a6 50%,#D7DEEA 70%,rgba(170,180,197,0))}
+.divisor::after{content:'';position:absolute;left:50%;top:50%;width:.55em;height:.55em;font-size:calc(.022 * 100cqw);transform:translate(-50%,-50%) rotate(45deg);background:linear-gradient(135deg,#F4F6FA,#AAB4C5);box-shadow:0 0 6px rgba(215,222,234,.7)}
 /* cuenta regresiva */
 .cuenta{position:absolute;inset:0}
 .cuenta b,.cuenta i,.cuenta small{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-style:normal}
@@ -110,19 +110,19 @@ a.txt:focus-visible,button.txt:focus-visible{outline:1px solid rgba(201,154,66,.
 .mas-fotos .mf .pz{left:0;top:0;width:100%;height:100%}
 /* círculos de los colores reservados: festoneados (máscara de ondas) y con un brillo suave */
 .colores{position:absolute;left:8%;width:84%;display:flex;justify-content:center;gap:2.2cqw;top:calc(var(--y) * 100%);transform:translateY(-50%)}
-.colores i{display:block;width:11.4cqw;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.55),rgba(255,255,255,0) 42%),var(--c);box-shadow:0 0 0 .5cqw rgba(255,255,255,.55),0 0 0 .8cqw rgba(201,154,66,.55),0 1cqw 2.2cqw rgba(30,30,60,.25);-webkit-mask:radial-gradient(circle at 50% 50%,#000 64%,transparent 65.5%),repeating-conic-gradient(#000 0 7.5deg,transparent 7.5deg 15deg);-webkit-mask-composite:source-over;mask:radial-gradient(circle at 50% 50%,#000 64%,transparent 65.5%),repeating-conic-gradient(from 0deg,#000 0 7.5deg,transparent 7.5deg 15deg);mask-composite:add}
-.colores i.claro{box-shadow:0 0 0 .5cqw rgba(150,150,170,.5),0 0 0 .8cqw rgba(201,154,66,.55),0 1cqw 2.2cqw rgba(30,30,60,.25)}
+.colores i{display:block;width:11.4cqw;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.55),rgba(255,255,255,0) 42%),var(--c);box-shadow:0 0 0 .5cqw rgba(255,255,255,.55),0 0 0 .8cqw rgba(170,180,197,.55),0 1cqw 2.2cqw rgba(30,30,60,.25);-webkit-mask:radial-gradient(circle at 50% 50%,#000 64%,transparent 65.5%),repeating-conic-gradient(#000 0 7.5deg,transparent 7.5deg 15deg);-webkit-mask-composite:source-over;mask:radial-gradient(circle at 50% 50%,#000 64%,transparent 65.5%),repeating-conic-gradient(from 0deg,#000 0 7.5deg,transparent 7.5deg 15deg);mask-composite:add}
+.colores i.claro{box-shadow:0 0 0 .5cqw rgba(170,180,197,.5),0 0 0 .8cqw rgba(170,180,197,.55),0 1cqw 2.2cqw rgba(30,30,60,.25)}
 /* partes de texto sobre el cielo (familia, programa, niños) */
 .flujo{padding:7cqw 9cqw 6cqw;text-align:center}
 .flujo h2{position:relative;font-size:5.2cqw;margin-bottom:3.2cqw}
 .flujo .tit{display:inline-block}
 .flujo p,.flujo li{font-family:var(--f-body);font-size:4.4cqw;line-height:1.35;color:#f3f5fb;text-shadow:0 1px 2px rgba(4,12,34,.55)}
-.flujo .rol{font-family:var(--f-display);font-size:3cqw;letter-spacing:.14em;text-transform:uppercase;color:#e2c178;margin-top:3.4cqw}
+.flujo .rol{font-family:var(--f-display);font-size:3cqw;letter-spacing:.14em;text-transform:uppercase;color:#D7DEEA;margin-top:3.4cqw}
 .flujo .nom{font-family:'Pinyon Script',cursive;font-size:7.4cqw;line-height:1.15;color:#f3f5fb}
 .flujo ul{list-style:none;margin-top:1cqw}
-.flujo li{display:flex;align-items:baseline;gap:3cqw;justify-content:center;padding:1.4cqw 0;border-bottom:1px solid rgba(226,193,120,.22)}
+.flujo li{display:flex;align-items:baseline;gap:3cqw;justify-content:center;padding:1.4cqw 0;border-bottom:1px solid rgba(215,222,234,.22)}
 .flujo li:last-child{border-bottom:0}
-.flujo li b{font-family:var(--f-display);font-weight:500;font-size:3.6cqw;letter-spacing:.08em;color:#e2c178;min-width:22cqw;text-align:right;font-variant-numeric:lining-nums}
+.flujo li b{font-family:var(--f-display);font-weight:500;font-size:3.6cqw;letter-spacing:.08em;color:#D7DEEA;min-width:22cqw;text-align:right;font-variant-numeric:lining-nums}
 .flujo li span{min-width:40cqw;text-align:left}
 .flujo .divisor{position:relative;display:block;left:auto;top:auto;margin:3cqw auto 0;width:38%}
 /* botón de confirmar y el sobre que se abre */
@@ -133,7 +133,7 @@ a.txt:focus-visible,button.txt:focus-visible{outline:1px solid rgba(201,154,66,.
 /* apariciones (la página las anima con su reloj; sin JS o con movimiento reducido se ven quietas) */
 .tj-rev{opacity:0}
 .tj-rev.visto{opacity:1}
-.tj-luz{position:absolute;pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,rgba(255,226,160,.55),rgba(255,210,130,.18) 55%,rgba(255,200,120,0));opacity:0;will-change:opacity}
+.tj-luz{position:absolute;pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,rgba(215,222,234,.55),rgba(185,199,220,.18) 55%,rgba(155,177,211,0));opacity:0;will-change:opacity}
 .tj-luz.azul{background:radial-gradient(closest-side,rgba(220,236,255,.6),rgba(170,205,255,.2) 55%,rgba(150,190,255,0))}
 #nieblas{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
 #nieblas img{position:absolute;left:0;top:0}
@@ -147,17 +147,17 @@ a.txt:focus-visible,button.txt:focus-visible{outline:1px solid rgba(201,154,66,.
 #inicio .caja{position:absolute;top:0;left:50%;height:100%;aspect-ratio:9/16;transform:translateX(-50%);transform-origin:50% 45%;container-type:inline-size}
 #inicio .hoja{top:0;height:100%}
 .play{position:absolute;border-radius:50%;border:0;padding:0;background:transparent;cursor:pointer}
-.play .pausa{position:absolute;inset:14%;border-radius:50%;background:radial-gradient(circle,#e9c46f 0,#c9973e 70%,#b58431 100%);display:none}
-.play .pausa::before,.play .pausa::after{content:'';position:absolute;top:28%;height:44%;width:13%;background:#fff8e6;border-radius:1px}
+.play .pausa{position:absolute;inset:14%;border-radius:50%;background:radial-gradient(circle,#D7DEEA 0,#AAB4C5 70%,#8794A9 100%);display:none}
+.play .pausa::before,.play .pausa::after{content:'';position:absolute;top:28%;height:44%;width:13%;background:#F4F6FA;border-radius:1px}
 .play .pausa::before{left:32%}.play .pausa::after{right:32%}
 .play.sonando .pausa{display:block}
 .play.espera{animation:playLlama 1.6s ease-in-out infinite}@keyframes playLlama{0%,100%{transform:none}50%{transform:scale(1.14)}}@media (prefers-reduced-motion:reduce){.play.espera{animation:none}}
-.tj-desliza{position:absolute;left:0;right:0;bottom:max(2.2%,env(safe-area-inset-bottom));text-align:center;pointer-events:none;opacity:0;font:600 13px/1 var(--f-display);letter-spacing:.42em;text-indent:.42em;color:#fff6dc;text-shadow:0 1px 3px rgba(4,14,40,.9),0 0 12px rgba(4,14,40,.8);z-index:3}
+.tj-desliza{position:absolute;left:0;right:0;bottom:max(2.2%,env(safe-area-inset-bottom));text-align:center;pointer-events:none;opacity:0;font:600 13px/1 var(--f-display);letter-spacing:.42em;text-indent:.42em;color:#E7ECF4;text-shadow:0 1px 3px rgba(4,14,40,.9),0 0 12px rgba(4,14,40,.8);z-index:3}
 .tj-desliza svg{display:block;margin:0 auto 6px;width:22px;height:14px;overflow:visible}
 #cierre .fondo-ext{position:absolute;inset:0;width:100%;height:100%}
 #cierre{margin-top:calc(100cqw * 16 / 9 * -0.1)}
 .pie{position:relative;z-index:2;padding:4cqw 6cqw 9cqw;text-align:center;font-family:var(--f-body);font-size:3.4cqw;color:#c9d3ea;background:linear-gradient(180deg,rgba(6,18,41,0),#061229 40%)}
-.pie a{color:#e2c178}
+.pie a{color:#D7DEEA}
 .pie .credito-musica,.pie p{margin-top:1.4cqw}
 #brillos{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 #guiaCapa{position:fixed;inset:0;pointer-events:none;z-index:3}
@@ -182,7 +182,7 @@ a.txt:focus-visible,button.txt:focus-visible{outline:1px solid rgba(201,154,66,.
       <img class="pz " data-src="../crear/assets/temas/bosque-invierno/arco.webp?v=1796873196" width="660" height="1136" alt="" aria-hidden="true" draggable="false" data-pieza="arco" data-orden="0" style="left:4.57%;top:4.37%;width:91.6%;height:88.82%">      <p class="txt tj-rev ini oro osc2" data-orden="1" style="--x:0.5037;--y:0.177;--w:0.15;--f:0.085" aria-hidden="true">V</p>      <p class="txt tj-rev cin tinta mis" data-orden="2" data-mh="0.07" style="--x:0.5;--y:0.274;--w:0.6;--f:0.098">Mis XV</p>      <p class="txt tj-rev scr oro osc2" data-orden="3" data-mh="0.032" style="--x:0.5037;--y:0.3125;--w:0.66;--f:0.034">Haz de tu vida un sueño, y de tu sueño una realidad</p>            <h1 class="nombres"><span class="txt tj-rev scr tinta" data-orden="4" data-mh="0.12" style="--x:0.5;--y:0.46;--w:0.6;--f:0.22">Valeria</span></h1>
             <p class="txt tj-rev cin tinta" data-orden="5" data-mh="0.03" style="--x:0.306;--y:0.633;--w:0.2;--f:0.0305">LUNES</p>      <p class="txt tj-rev cor tinta dia" data-orden="6" style="--x:0.503;--y:0.629;--w:0.16;--f:0.1">22</p>      <p class="txt tj-rev cin tinta" data-orden="7" data-mh="0.05" style="--x:0.703;--y:0.6325;--w:0.22;--f:0.025">FEBRERO<br>2027</p>            <p class="txt tj-rev cin tinta lugar-c" data-orden="8" data-mh="0.03" style="--x:0.5037;--y:0.7005;--w:0.66;--f:0.028"><svg class="pin" viewBox="0 0 18 26" aria-hidden="true"><path fill="#9F742F" d="M9 0C4 0 0 4 0 9c0 6.8 9 17 9 17s9-10.2 9-17c0-5-4-9-9-9zm0 13.2A4.2 4.2 0 1 1 9 4.8a4.2 4.2 0 0 1 0 8.4z"/></svg>MONTERREY, NUEVO LEÓN</p>            <button class="play" type="button" aria-label="Reproducir la canción" style="left:45.6%;top:77.2%;width:8.8%;aspect-ratio:1"><span class="pausa"></span></button>
     </div></div>
-    <div class="tj-desliza" aria-hidden="true"><svg viewBox="0 0 22 14"><path d="M2 12 L11 3 L20 12" fill="none" stroke="#fff6dc" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Desliza</div>
+    <div class="tj-desliza" aria-hidden="true"><svg viewBox="0 0 22 14"><path d="M2 12 L11 3 L20 12" fill="none" stroke="#E7ECF4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Desliza</div>
   </section>
 
   <!-- ==================== MENSAJE Y CUENTA REGRESIVA ==================== -->
@@ -218,7 +218,7 @@ a.txt:focus-visible,button.txt:focus-visible{outline:1px solid rgba(201,154,66,.
   
     <!-- ==================== VESTIMENTA Y COLORES ==================== -->
   <section class="sec" id="vestimenta" data-perca=".5,.457">
-    <div class="hj-caja" style="--y0:0.04;--y1:0.86"><div class="hoja">            <h2 class="txt tj-rev tit oro" data-orden="38" data-mh="0.21" style="--x:0.5;--y:0.097;--w:0.62;--f:0.05">Código de vestimenta</h2>      <p class="txt tj-rev cin oro formal" data-orden="39" data-mh="0.05" style="--x:0.5;--y:0.17;--w:0.86;--f:0.058">FORMAL</p>      <img class="pz tj-rev" data-src="../crear/assets/temas/bosque-invierno/iconos-vestimenta.webp?v=1794744960" width="287" height="124" alt="" aria-hidden="true" draggable="false" data-pieza="iconos-vestimenta" data-orden="40" style="left:28.8%;top:19.75%;width:39.85%;height:9.69%">      <p class="txt tj-rev cor blanco" data-orden="41" data-mh="0.05" style="--x:0.5;--y:0.308;--w:0.98;--f:0.036">Damas: vestido largo · Caballeros: traje oscuro</p>                        <img class="pz tj-rev" data-src="../crear/assets/temas/bosque-invierno/banda-colores.webp?v=1794745411" width="720" height="552" alt="" aria-hidden="true" draggable="false" data-pieza="banda-colores" data-orden="42" style="left:0%;top:44.66%;width:100%;height:43.15%">      <h2 class="txt tj-rev tit tinta-t" data-orden="43" data-mh="0.21" style="--x:0.5;--y:0.535;--w:0.8;--f:0.05">Colores reservados</h2>      <div class="colores tj-rev" data-orden="44" style="--y:.596" aria-hidden="true"><i class="claro" style="--c:#F3E9DC"></i><i style="--c:#E6C89A"></i><i style="--c:#C9A34E"></i><i style="--c:#C9C3D8"></i><i style="--c:#9C8AC4"></i><i style="--c:#1F2F5C"></i></div>
+    <div class="hj-caja" style="--y0:0.04;--y1:0.86"><div class="hoja">            <h2 class="txt tj-rev tit oro" data-orden="38" data-mh="0.21" style="--x:0.5;--y:0.097;--w:0.62;--f:0.05">Código de vestimenta</h2>      <p class="txt tj-rev cin oro formal" data-orden="39" data-mh="0.05" style="--x:0.5;--y:0.17;--w:0.86;--f:0.058">FORMAL</p>      <img class="pz tj-rev" data-src="../crear/assets/temas/bosque-invierno/iconos-vestimenta.webp?v=1794744960" width="287" height="124" alt="" aria-hidden="true" draggable="false" data-pieza="iconos-vestimenta" data-orden="40" style="left:28.8%;top:19.75%;width:39.85%;height:9.69%">      <p class="txt tj-rev cor blanco" data-orden="41" data-mh="0.05" style="--x:0.5;--y:0.308;--w:0.98;--f:0.036">Damas: vestido largo · Caballeros: traje oscuro</p>                        <img class="pz tj-rev" data-src="../crear/assets/temas/bosque-invierno/banda-colores.webp?v=1794745411" width="720" height="552" alt="" aria-hidden="true" draggable="false" data-pieza="banda-colores" data-orden="42" style="left:0%;top:44.66%;width:100%;height:43.15%">      <h2 class="txt tj-rev tit tinta-t" data-orden="43" data-mh="0.21" style="--x:0.5;--y:0.535;--w:0.8;--f:0.05">Colores reservados</h2>      <div class="colores tj-rev" data-orden="44" style="--y:.596" aria-hidden="true"><i class="claro" style="--c:#F4F6FA"></i><i style="--c:#C9D2E0"></i><i style="--c:#AAB4C5"></i><i style="--c:#8794A9"></i><i style="--c:#1746B8"></i><i style="--c:#0A1733"></i></div>
       <p class="txt tj-rev cor it tinta" data-orden="45" data-mh="0.06" style="--x:0.5;--y:0.702;--w:0.7;--f:0.034" data-renglones="1">Estos colores están reservados para la quinceañera, sus papás y su corte de honor.</p>          </div></div>  </section>
   
     <!-- ==================== FAMILIA Y PADRINOS ==================== -->
@@ -470,13 +470,13 @@ window.__iyAnimarApertura = function (fin) { window.__iyFinApertura = fin; if (w
 #iyr-hoja .iyr-x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#FFFFFF;font:400 26px/1 system-ui,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;margin:0}
 #iyr-hoja .iyr-cejas{display:block;margin:4px 46px 4px 0;font:700 12px/1.3 'Cormorant Garamond',system-ui,-apple-system,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#FFFFFF}
 #iyr-hoja .iyr-tit{display:block;margin:0 46px 6px 0;padding:0;font:400 26px/1.15 'Cinzel',Georgia,serif;color:#FFFFFF;letter-spacing:normal;text-transform:none;outline:none;text-align:left;border:0;background:none}
-#iyr-hoja .iyr-chip{display:inline-flex;align-items:center;gap:6px;margin:6px 0 2px;padding:6px 12px;border-radius:999px;background:rgba(201,154,66,0.1);color:#FFFFFF;font:600 14px/1.3 'Cormorant Garamond',system-ui,-apple-system,sans-serif}
-#iyr-hoja .iyr-aviso{display:block;margin:12px 0 0;padding:10px 12px;border-radius:12px;background:rgba(201,154,66,0.1);color:#FFFFFF;font:400 14px/1.45 'Cormorant Garamond',system-ui,-apple-system,sans-serif;border:0}
+#iyr-hoja .iyr-chip{display:inline-flex;align-items:center;gap:6px;margin:6px 0 2px;padding:6px 12px;border-radius:999px;background:rgba(170,180,197,0.1);color:#FFFFFF;font:600 14px/1.3 'Cormorant Garamond',system-ui,-apple-system,sans-serif}
+#iyr-hoja .iyr-aviso{display:block;margin:12px 0 0;padding:10px 12px;border-radius:12px;background:rgba(170,180,197,0.1);color:#FFFFFF;font:400 14px/1.45 'Cormorant Garamond',system-ui,-apple-system,sans-serif;border:0}
 #iyr-hoja .iyr-lb{display:block;margin:18px 0 8px;padding:0;font:700 15px/1.3 'Cormorant Garamond',system-ui,-apple-system,sans-serif;color:#FFFFFF;letter-spacing:normal;text-transform:none}
 #iyr-hoja .iyr-dos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0}
 #iyr-hoja .iyr-op{display:flex;align-items:center;justify-content:center;min-height:54px;margin:0;padding:10px 12px;border-radius:14px;border:1.5px solid rgba(255,255,255,0.16);background:transparent;color:#FFFFFF;
   font:600 16px/1.2 'Cormorant Garamond',system-ui,-apple-system,sans-serif;text-align:center;cursor:pointer;letter-spacing:normal;text-transform:none;box-shadow:none;width:auto;height:auto}
-#iyr-hoja .iyr-op[aria-checked="true"]{border-color:#C99A42;background:rgba(201,154,66,0.1);box-shadow:inset 0 0 0 1px #C99A42}
+#iyr-hoja .iyr-op[aria-checked="true"]{border-color:#6D91E8;background:rgba(23,70,184,0.28);box-shadow:inset 0 0 0 1px #6D91E8}
 #iyr-hoja .iyr-paso{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0}
 #iyr-hoja .iyr-pasoc{display:inline-flex;align-items:center;border:1.5px solid rgba(255,255,255,0.16);border-radius:14px;overflow:hidden;margin:0;padding:0;background:transparent}
 #iyr-hoja .iyr-pasoc button{width:48px;height:48px;border:0;margin:0;padding:0;background:transparent;color:#FFFFFF;font:400 24px/1 system-ui,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:0;box-shadow:none}
@@ -489,23 +489,23 @@ window.__iyAnimarApertura = function (fin) { window.__iyFinApertura = fin; if (w
 #iyr-hoja .iyr-inp{display:block;width:100%;margin:0;padding:12px 14px;border-radius:12px;border:1.5px solid rgba(255,255,255,0.16);background:#fff;color:#1d1418;font:400 16px/1.4 'Cormorant Garamond',system-ui,-apple-system,sans-serif;
   -webkit-appearance:none;appearance:none;box-shadow:none;outline:none;text-transform:none;letter-spacing:normal;height:auto;min-height:48px}
 #iyr-hoja textarea.iyr-inp{min-height:84px;resize:vertical}
-#iyr-hoja .iyr-inp:focus{border-color:#C99A42;box-shadow:0 0 0 3px rgba(201,154,66,0.1)}
+#iyr-hoja .iyr-inp:focus{border-color:#6D91E8;box-shadow:0 0 0 3px rgba(23,70,184,0.28)}
 #iyr-hoja .iyr-err{display:block;margin:8px 0 0;font:600 14px/1.4 'Cormorant Garamond',system-ui,-apple-system,sans-serif;color:#b3243c}
 #iyr-hoja .iyr-err:empty{display:none}
-#iyr-hoja .iyr-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;margin:18px 0 0;padding:12px 18px;border:0;border-radius:999px;background:#C99A42;color:#0A1733;
+#iyr-hoja .iyr-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;margin:18px 0 0;padding:12px 18px;border:0;border-radius:999px;background:#1746B8;color:#F4F6FA;
   font:700 16px/1.2 'Cormorant Garamond',system-ui,-apple-system,sans-serif;text-decoration:none;cursor:pointer;letter-spacing:.01em;text-transform:none;box-shadow:0 10px 24px -12px rgba(0,0,0,.45)}
 #iyr-hoja .iyr-btn[disabled]{opacity:.65;cursor:default}
 #iyr-hoja .iyr-btn.iyr-wa{background:#13803f;color:#fff}
 #iyr-hoja .iyr-btn.iyr-sec{background:transparent;color:#FFFFFF;border:1.5px solid rgba(255,255,255,0.16);box-shadow:none;margin-top:10px}
 #iyr-hoja .iyr-link{display:block;margin:14px auto 0;padding:8px;border:0;background:none;color:#FFFFFF;font:600 15px/1.3 'Cormorant Garamond',system-ui,-apple-system,sans-serif;text-decoration:underline;cursor:pointer;text-align:center}
-#iyr-hoja .iyr-ok{display:flex;align-items:center;justify-content:center;width:56px;height:56px;margin:8px auto 10px;border-radius:50%;background:rgba(201,154,66,0.1);color:#C99A42}
+#iyr-hoja .iyr-ok{display:flex;align-items:center;justify-content:center;width:56px;height:56px;margin:8px auto 10px;border-radius:50%;background:rgba(170,180,197,0.1);color:#AAB4C5}
 #iyr-hoja .iyr-centro{text-align:center}
 #iyr-hoja .iyr-centro .iyr-tit{margin-right:0;text-align:center}
 #iyr-hoja .iyr-txt{display:block;margin:6px 0 0;font:400 16px/1.5 'Cormorant Garamond',system-ui,-apple-system,sans-serif;color:#FFFFFF}
-#iyr-hoja .iyr-cita{display:block;margin:10px 0 0;padding:10px 12px;border-left:3px solid rgba(201,154,66,0.55);font:italic 400 15px/1.45 'Cormorant Garamond',system-ui,-apple-system,sans-serif;color:#FFFFFF;white-space:pre-wrap;overflow-wrap:anywhere;text-align:left}
+#iyr-hoja .iyr-cita{display:block;margin:10px 0 0;padding:10px 12px;border-left:3px solid rgba(170,180,197,0.55);font:italic 400 15px/1.45 'Cormorant Garamond',system-ui,-apple-system,sans-serif;color:#FFFFFF;white-space:pre-wrap;overflow-wrap:anywhere;text-align:left}
 #iyr-hoja .iyr-trampa{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;overflow:hidden!important}
 #iyr-hoja [hidden]{display:none!important}
-#iyr-hoja :focus-visible{outline:3px solid rgba(201,154,66,0.55);outline-offset:2px}
+#iyr-hoja :focus-visible{outline:3px solid rgba(170,180,197,0.55);outline-offset:2px}
 #iyr-tit:focus,#iyr-tit:focus-visible{outline:none}   /* el título recibe el foco al abrir (lectores de pantalla), pero no es un control: sin anillo */
 @media (min-width:640px){
   #iyr-hoja .iyr-panel{left:50%;right:auto;bottom:auto;top:50%;width:440px;max-height:88vh;border-radius:22px;transform:translate(-50%,-46%);opacity:0;transition:transform .25s ease,opacity .25s ease}
