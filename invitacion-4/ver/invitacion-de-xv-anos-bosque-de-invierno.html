@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="es" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Invitación de XV años Bosque de Invierno · muestra en vivo</title>
+<meta name="description" content="Toca el sello y entra al bosque de invierno. Lunes 22 de Febrero de 2027.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0A1733">
+<meta property="og:title" content="Invitación de XV años Bosque de Invierno">
+<meta property="og:description" content="Toca el sello y entra al bosque de invierno. Lunes 22 de Febrero de 2027. Toca para abrir la invitación.">
+<meta property="og:image" content="https://invitacionya.com/crear/assets/og/bosque-invierno.jpg?v=1796235116">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<link rel="preload" as="image" href="../crear/assets/fotos/reino-hielo-hero-v.webp"><link href="../crear/assets/fuentes/css/787654b0d95b0c634d85a3bd3ed3146a.css?v=1794094917" rel="stylesheet">
+<link rel="preload" as="image" href="../crear/assets/temas/bosque-invierno/intro-poster.webp?v=1794750784" fetchpriority="high"><style>
+@font-face{font-family:'Amper';font-weight:400;font-display:swap;src:url('../crear/assets/fuentes/pinyonscript-v24-6xKpdSJbL9-e9LuoeQiDRQR8WOXaOqTimDc.woff2') format('woff2');unicode-range:U+0026}
+:root{
+  --marino:#0A1733;--tinta:#1A2B5B;--oro1:#f7e6ad;--oro2:#C99A42;--oro3:#f1d189;--col:min(100vw,480px);
+  --f-display:'Cinzel',Georgia,serif;--f-script:'Amper','Pinyon Script',cursive;--f-body:'Cormorant Garamond',Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--marino);scroll-behavior:auto;-webkit-text-size-adjust:100%;overflow-y:scroll}
+body{background:transparent;color:#f2f4fa;font-family:var(--f-body);-webkit-tap-highlight-color:transparent}
+body.cerrado{overflow:hidden;height:100vh;height:100svh}
+img{display:block;max-width:none;-webkit-user-drag:none;user-select:none}
+#portada{position:fixed;left:0;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;z-index:-1}
+#portada.fuera{display:none}
+.abrir-oculto{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;border:0}
+
+/* ---- la ENTRADA (el sobre) ---- */
+#entrada{position:fixed;inset:0;overflow:hidden;background:#061229;touch-action:manipulation;user-select:none;-webkit-user-select:none;z-index:50}
+#entrada.fondo{background:url('../crear/assets/temas/bosque-invierno/intro-poster.webp?v=1794750784') center/auto 100% no-repeat,#061229}
+#entrada img{display:block;-webkit-user-drag:none;user-select:none;pointer-events:none}
+#entrada .lados{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+#entrada .caja{position:absolute;top:0;overflow:visible}
+#entrada .caja>*{position:absolute}
+#entrada .capa{left:0;top:0;width:100%;height:100%}
+#entrada .solapa{transform-origin:50% 0;backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform}
+#entrada .luzint{position:absolute;left:-30%;top:2%;width:160%;height:90%;background:radial-gradient(closest-side at 50% 52%,rgba(214,232,255,.95),rgba(150,190,245,.55) 38%,rgba(90,140,220,.18) 68%,rgba(60,110,200,0) 100%);transform-origin:50% 52%;opacity:0}
+#entrada .luzmarco{overflow:hidden}
+#entrada canvas.luz{left:0;top:0;width:100%;height:100%}
+#entrada .zona{cursor:pointer;z-index:5}
+#entrada .capas-esc{position:absolute;inset:0;pointer-events:none}
+#entrada .humo{position:absolute;left:0;top:0;transform-origin:50% 50%;will-change:transform,opacity;opacity:0}
+#entrada canvas.fx{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+#entrada .mp{position:absolute;left:0;top:0;transform-origin:50% 50%;will-change:transform,opacity;opacity:0}
+#entrada .mp img{position:absolute;top:0;height:100%;width:50%;will-change:transform}
+#entrada .mp .izq{left:0;transform-origin:100% 50%}
+#entrada .mp .der{left:50%;transform-origin:0 50%}
+#entrada .desliza{display:none}
+#entrada .dedo,#entrada .onda{position:absolute;left:0;top:0;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;pointer-events:none;opacity:0}
+#entrada .dedo{background:radial-gradient(circle,rgba(255,255,255,.55) 0,rgba(255,255,255,.28) 45%,rgba(255,255,255,0) 70%);box-shadow:0 0 0 2px rgba(255,255,255,.55)}
+#entrada .onda{box-shadow:0 0 0 2px rgba(255,246,220,.8)}
+
+/* ---- el BOSQUE: cielo de los lados (pantallas anchas) y el bosque del medio en un lienzo fijo ---- */
+#cielo{position:fixed;inset:0;background:var(--marino) url('../crear/assets/temas/bosque-invierno/estrellas.webp?v=1794744960') 0 0/512px 512px repeat;z-index:0;pointer-events:none}
+#bosque{position:fixed;top:0;height:100vh;height:100lvh;left:50%;width:var(--col);transform:translateX(-50%);overflow:hidden;z-index:0;pointer-events:none;contain:strict}
+#bosque canvas{position:absolute;left:0;top:0;width:100%;height:100%}
+html.ancha #bosque,html.ancha .fondo-ext{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%)}
+#lienzo{position:relative;z-index:1;width:var(--col);margin:0 auto;container-type:inline-size}
+.sec{position:relative;width:100%;z-index:1}
+.hj-caja{position:relative;width:100%;height:calc(100cqw * 16 / 9 * (var(--y1) - var(--y0)))}
+.hoja{position:absolute;left:0;top:calc(100cqw * -16 / 9 * var(--y0));width:100%;height:calc(100cqw * 16 / 9);container-type:inline-size}
+.pz{position:absolute}
+.txt{position:absolute;margin:0;text-align:center;line-height:1.18;left:calc((var(--x) - var(--w) / 2) * 100%);width:calc(var(--w) * 100%);top:calc(var(--y) * 100%);transform:translateY(-50%);font-size:calc(var(--f) * var(--k, 1) * 100cqw);overflow-wrap:break-word}
+.cin{font-family:var(--f-display);font-weight:500;letter-spacing:.06em}
+.scr{font-family:var(--f-script);font-weight:400;line-height:1.05}
+.cor{font-family:var(--f-body);font-weight:500}
+.it{font-style:italic}.fuerte{font-weight:600}
+.tinta{color:var(--tinta)}
+.blanco{color:#f3f5fb;text-shadow:0 1px 2px rgba(4,12,34,.55)}
+.oro{background:linear-gradient(180deg,var(--oro1) 8%,var(--oro2) 55%,var(--oro3) 92%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.oro.osc{background-image:linear-gradient(180deg,#d9b061 5%,#a8792a 55%,#c99a42 95%)}
+.oro.osc2{background-image:linear-gradient(180deg,#b98a35 5%,#7f5a1c 55%,#a57a2c 95%)}
+.num,.hora,.dia{font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1}
+.hora{font-weight:600;letter-spacing:.03em}
+.mis{font-weight:500;letter-spacing:.03em}
+.lugar-c{letter-spacing:.14em;white-space:nowrap;overflow:visible}
+.lugar-c .pin{display:inline-block;width:.78em;height:1.08em;margin:0 .55em -.16em 0;vertical-align:baseline}
+.izq{text-align:left}
+.formal{letter-spacing:.42em;text-indent:.42em}
+.ini{font-family:var(--f-body);font-weight:600;letter-spacing:.02em;line-height:1}
+a.txt{text-decoration:none;cursor:pointer}
+a.txt:focus-visible,button.txt:focus-visible{outline:1px solid rgba(201,154,66,.8);outline-offset:3px;border-radius:6px}
+/* títulos en letra: la inicial caligráfica grande y el resto en versalitas, como los títulos pintados */
+.tit{font-family:var(--f-display);font-weight:500;letter-spacing:.07em;text-transform:uppercase;line-height:1.02;--banda:linear-gradient(105deg,rgba(255,255,255,0) 42%,rgba(255,247,222,.95) 50%,rgba(255,255,255,0) 58%);background-image:var(--banda),var(--base);background-size:260% 100%,100% 100%;background-position:var(--bx,160%) 0,0 0;background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.tit::first-letter{font-family:'Pinyon Script',cursive;font-size:2.25em;line-height:.6;letter-spacing:0;text-transform:none;padding-right:.04em}
+.tit.oro{--base:linear-gradient(180deg,var(--oro1) 8%,var(--oro2) 52%,var(--oro3) 90%);background-image:var(--banda),var(--base)}
+.tit.tinta-t{--base:linear-gradient(var(--tinta),var(--tinta))}
+.tit .br{display:block}
+/* el relleno de arriba y abajo deja dentro de la caja los rizos de la inicial (el degradado solo pinta dentro de la caja) */
+.txt.tit{padding:.5em 0}
+.flujo .tit{padding:.5em 0;margin:-.5em 0}
+.divisor{position:absolute;left:calc((.5 - var(--w) / 2) * 100%);width:calc(var(--w) * 100%);top:calc(var(--y) * 100%);height:1px;background:linear-gradient(90deg,rgba(201,154,66,0),#d8b46a 30%,#f6e3a6 50%,#d8b46a 70%,rgba(201,154,66,0))}
+.divisor::after{content:'';position:absolute;left:50%;top:50%;width:.55em;height:.55em;font-size:calc(.022 * 100cqw);transform:translate(-50%,-50%) rotate(45deg);background:linear-gradient(135deg,#fff3cf,#c99a42);box-shadow:0 0 6px rgba(255,226,160,.7)}
+/* cuenta regresiva */
+.cuenta{position:absolute;inset:0}
+.cuenta b,.cuenta i,.cuenta small{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-style:normal}
+/* fotos de recuerdos detrás de la ventana y de los marcos, recortadas con la máscara del hueco */
+.foto{position:absolute;overflow:hidden;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mas-fotos{display:grid;grid-template-columns:1fr 1fr;gap:3cqw;padding:0 6cqw 6cqw}
+.mas-fotos .mf{position:relative;aspect-ratio:460/226}
+.mas-fotos .mf .foto{inset:0;left:0;top:0;width:100%;height:100%}
+.mas-fotos .mf .pz{left:0;top:0;width:100%;height:100%}
+/* círculos de los colores reservados: festoneados (máscara de ondas) y con un brillo suave */
+.colores{position:absolute;left:8%;width:84%;display:flex;justify-content:center;gap:2.2cqw;top:calc(var(--y) * 100%);transform:translateY(-50%)}
+.colores i{display:block;width:11.4cqw;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.55),rgba(255,255,255,0) 42%),var(--c);box-shadow:0 0 0 .5cqw rgba(255,255,255,.55),0 0 0 .8cqw rgba(201,154,66,.55),0 1cqw 2.2cqw rgba(30,30,60,.25);-webkit-mask:radial-gradient(circle at 50% 50%,#000 64%,transparent 65.5%),repeating-conic-gradient(#000 0 7.5deg,transparent 7.5deg 15deg);-webkit-mask-composite:source-over;mask:radial-gradient(circle at 50% 50%,#000 64%,transparent 65.5%),repeating-conic-gradient(from 0deg,#000 0 7.5deg,transparent 7.5deg 15deg);mask-composite:add}
+.colores i.claro{box-shadow:0 0 0 .5cqw rgba(150,150,170,.5),0 0 0 .8cqw rgba(201,154,66,.55),0 1cqw 2.2cqw rgba(30,30,60,.25)}
+/* partes de texto sobre el cielo (familia, programa, niños) */
+.flujo{padding:7cqw 9cqw 6cqw;text-align:center}
+.flujo h2{position:relative;font-size:5.2cqw;margin-bottom:3.2cqw}
+.flujo .tit{display:inline-block}
+.flujo p,.flujo li{font-family:var(--f-body);font-size:4.4cqw;line-height:1.35;color:#f3f5fb;text-shadow:0 1px 2px rgba(4,12,34,.55)}
+.flujo .rol{font-family:var(--f-display);font-size:3cqw;letter-spacing:.14em;text-transform:uppercase;color:#e2c178;margin-top:3.4cqw}
+.flujo .nom{font-family:'Pinyon Script',cursive;font-size:7.4cqw;line-height:1.15;color:#f3f5fb}
+.flujo ul{list-style:none;margin-top:1cqw}
+.flujo li{display:flex;align-items:baseline;gap:3cqw;justify-content:center;padding:1.4cqw 0;border-bottom:1px solid rgba(226,193,120,.22)}
+.flujo li:last-child{border-bottom:0}
+.flujo li b{font-family:var(--f-display);font-weight:500;font-size:3.6cqw;letter-spacing:.08em;color:#e2c178;min-width:22cqw;text-align:right;font-variant-numeric:lining-nums}
+.flujo li span{min-width:40cqw;text-align:left}
+.flujo .divisor{position:relative;display:block;left:auto;top:auto;margin:3cqw auto 0;width:38%}
+/* botón de confirmar y el sobre que se abre */
+.btn-conf{display:inline-block}
+.sobre-toque{position:absolute;border:0;background:transparent;cursor:pointer;border-radius:12px}
+.tarjetita{position:absolute;pointer-events:none;transition:transform .9s cubic-bezier(.16,1,.3,1),filter .9s;will-change:transform}
+.sobre-abierto .tarjetita{transform:translateY(-30%) scale(1.03)}
+/* apariciones (la página las anima con su reloj; sin JS o con movimiento reducido se ven quietas) */
+.tj-rev{opacity:0}
+.tj-rev.visto{opacity:1}
+.tj-luz{position:absolute;pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,rgba(255,226,160,.55),rgba(255,210,130,.18) 55%,rgba(255,200,120,0));opacity:0;will-change:opacity}
+.tj-luz.azul{background:radial-gradient(closest-side,rgba(220,236,255,.6),rgba(170,205,255,.2) 55%,rgba(150,190,255,0))}
+#nieblas{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+#nieblas img{position:absolute;left:0;top:0}
+.sobres{position:absolute;inset:0;pointer-events:none}
+.sobres img{position:absolute;left:0;top:0;will-change:transform,opacity;opacity:0;pointer-events:auto;cursor:pointer}
+/* portada: una caja 9:16 del alto de la pantalla, como el sobre */
+
+#musica{position:absolute!important;left:0;top:0;width:1px;height:1px;margin:0;padding:0;border:0;opacity:0;overflow:hidden;pointer-events:none}
+#inicio{height:100vh;height:100svh;overflow:hidden}
+#inicio>.fondo1{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 45%}
+#inicio .caja{position:absolute;top:0;left:50%;height:100%;aspect-ratio:9/16;transform:translateX(-50%);transform-origin:50% 45%;container-type:inline-size}
+#inicio .hoja{top:0;height:100%}
+.play{position:absolute;border-radius:50%;border:0;padding:0;background:transparent;cursor:pointer}
+.play .pausa{position:absolute;inset:14%;border-radius:50%;background:radial-gradient(circle,#e9c46f 0,#c9973e 70%,#b58431 100%);display:none}
+.play .pausa::before,.play .pausa::after{content:'';position:absolute;top:28%;height:44%;width:13%;background:#fff8e6;border-radius:1px}
+.play .pausa::before{left:32%}.play .pausa::after{right:32%}
+.play.sonando .pausa{display:block}
+.play.espera{animation:playLlama 1.6s ease-in-out infinite}@keyframes playLlama{0%,100%{transform:none}50%{transform:scale(1.14)}}@media (prefers-reduced-motion:reduce){.play.espera{animation:none}}
+.tj-desliza{position:absolute;left:0;right:0;bottom:max(2.2%,env(safe-area-inset-bottom));text-align:center;pointer-events:none;opacity:0;font:600 13px/1 var(--f-display);letter-spacing:.42em;text-indent:.42em;color:#fff6dc;text-shadow:0 1px 3px rgba(4,14,40,.9),0 0 12px rgba(4,14,40,.8);z-index:3}
+.tj-desliza svg{display:block;margin:0 auto 6px;width:22px;height:14px;overflow:visible}
+#cierre .fondo-ext{position:absolute;inset:0;width:100%;height:100%}
+#cierre{margin-top:calc(100cqw * 16 / 9 * -0.1)}
+.pie{position:relative;z-index:2;padding:4cqw 6cqw 9cqw;text-align:center;font-family:var(--f-body);font-size:3.4cqw;color:#c9d3ea;background:linear-gradient(180deg,rgba(6,18,41,0),#061229 40%)}
+.pie a{color:#e2c178}
+.pie .credito-musica,.pie p{margin-top:1.4cqw}
+#brillos{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+#guiaCapa{position:fixed;inset:0;pointer-events:none;z-index:3}
+#guiaCapa .mp,#guiaCapa .mp img{position:absolute;left:0;top:0}
+#guiaCapa .mp img{height:100%;width:50%}
+#guiaCapa .mp .izq{transform-origin:100% 50%}#guiaCapa .mp .der{left:50%;transform-origin:0 50%}
+.guia-toque{position:fixed;left:0;top:0;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;z-index:4;background:transparent;border:0;pointer-events:auto;cursor:pointer;display:none}
+@media (prefers-reduced-motion:reduce){.tj-rev{opacity:1}.tj-desliza{opacity:1}}
+</style>
+<style>video:not([controls])::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}video:not([controls])::-webkit-media-controls{display:none!important}</style><script>!function(){try{var z=Intl.DateTimeFormat().resolvedOptions().timeZone||"";if(!new RegExp("^(Europe/|Atlantic/(Canary|Madeira|Azores)$|Africa/Ceuta$|Asia/(Nicosia|Famagusta)$)").test(z))return;var u=new URL(location.href);u.searchParams.set("zona",z);u.searchParams.set("zr","1");location.replace(u.href)}catch(e){}}();</script></head>
+<body class="cerrado">
+<div id="yt-holder" style="position:fixed;left:0;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;z-index:-1" aria-hidden="true"><div id="ytplayer"></div></div><script>(function(){var y=window.__iyYT={api:false,al:null,ya:false,cargar:function(){if(y.ya)return;y.ya=true;var d=document.getElementById("ytplayer"),f=document.createElement("iframe");f.id="ytplayer";f.width=220;f.height=124;f.title="";f.tabIndex=-1;f.setAttribute("allow","autoplay; encrypted-media");f.setAttribute("loading","lazy");f.referrerPolicy="strict-origin-when-cross-origin";f.src="https://www.youtube.com/embed/gset79KMmt0?enablejsapi=1&controls=0&loop=1&playlist=gset79KMmt0&playsinline=1&rel=0&start=6&origin="+encodeURIComponent(location.origin);if(d&&d.parentNode)d.parentNode.replaceChild(f,d);window.onYouTubeIframeAPIReady=function(){y.api=true;if(y.al)y.al()};var s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";s.async=true;s.onerror=function(){y.mal=true;if(y.al)y.al()};document.head.appendChild(s)}};y.cargar()})()</script><style>#musica .mu-off{display:none}#musica:not(.sonando) .mu-on{display:none}#musica:not(.sonando) .mu-off{display:block}#musica .mu-tip{position:absolute;right:calc(100% + 10px);top:50%;transform:translateY(-50%);white-space:nowrap;font:600 12px/1 system-ui,sans-serif;letter-spacing:.02em;text-transform:none;padding:9px 12px;border-radius:30px;background:#fff;color:#3a2a30;box-shadow:0 6px 18px rgba(0,0,0,.18);opacity:0;visibility:hidden;transition:opacity .4s ease,visibility .4s}#musica.espera .mu-tip{opacity:1;visibility:visible}#musica.espera{animation:muLlama 1.8s ease-in-out infinite}@keyframes muLlama{0%,100%{transform:none}50%{transform:translateY(-4px) scale(1.06)}}#musica .mu-onda{animation:muOnda 1.4s ease-in-out infinite;transform-origin:center}#musica .mu-onda.b{animation-delay:.35s}@keyframes muOnda{0%,100%{opacity:.25}50%{opacity:1}}@media (prefers-reduced-motion:reduce){#musica.espera,#musica .mu-onda{animation:none}}</style><button id="musica" type="button" aria-label="Pausar o reanudar la música" aria-pressed="false" title="Música"><svg class="mu-on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l8-1.4"/><circle cx="6" cy="18" r="3"/><path class="mu-onda" d="M17.5 8.5a4 4 0 0 1 0 5"/><path class="mu-onda b" d="M20 6.5a7 7 0 0 1 0 9"/></svg><svg class="mu-off" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path d="M3 3l18 18"/></svg><span class="mu-tip">Toca para la música</span></button><div id="portada" aria-hidden="true"><button class="abrir-oculto" type="button" data-abrir tabindex="-1" aria-hidden="true"></button></div>
+<div id="cielo" aria-hidden="true"></div>
+<div id="bosque" aria-hidden="true" data-tile="../crear/assets/temas/bosque-invierno/fondo-bosque-tile.webp?v=1796873196"></div>
+
+<main id="lienzo" data-alas="[&quot;../crear/assets/temas/bosque-invierno/ala-izq.webp?v=1794744960&quot;,&quot;../crear/assets/temas/bosque-invierno/ala-der.webp?v=1794744960&quot;]" data-niebla="[&quot;../crear/assets/temas/bosque-invierno/humo-cierre-1.webp?v=1794750972&quot;,&quot;../crear/assets/temas/bosque-invierno/humo-cierre-2.webp?v=1794750977&quot;,&quot;../crear/assets/temas/bosque-invierno/humo-cierre-3.webp?v=1794750982&quot;,&quot;../crear/assets/temas/bosque-invierno/humo-cierre-4.webp?v=1794750987&quot;]">
+
+  <!-- ==================== INICIO (el arco) ==================== -->
+  <section class="sec" id="inicio" data-perca=".83,.2" data-caja="1">
+    <img class="fondo-ext fondo1" data-src="../crear/assets/temas/bosque-invierno/fondo-inicio.webp?v=1794744960" alt="" aria-hidden="true">
+    <div class="caja"><div class="hoja">
+      <img class="pz " data-src="../crear/assets/temas/bosque-invierno/arco.webp?v=1796873196" width="660" height="1136" alt="" aria-hidden="true" draggable="false" data-pieza="arco" data-orden="0" style="left:4.57%;top:4.37%;width:91.6%;height:88.82%">      <p class="txt tj-rev ini oro osc2" data-orden="1" style="--x:0.5037;--y:0.177;--w:0.15;--f:0.085" aria-hidden="true">V</p>      <p class="txt tj-rev cin tinta mis" data-orden="2" data-mh="0.07" style="--x:0.5;--y:0.274;--w:0.6;--f:0.098">Mis XV</p>      <p class="txt tj-rev scr oro osc2" data-orden="3" data-mh="0.032" style="--x:0.5037;--y:0.3125;--w:0.66;--f:0.034">Haz de tu vida un sueño, y de tu sueño una realidad</p>            <h1 class="nombres"><span class="txt tj-rev scr tinta" data-orden="4" data-mh="0.12" style="--x:0.5;--y:0.46;--w:0.6;--f:0.22">Valeria</span></h1>
+            <p class="txt tj-rev cin tinta" data-orden="5" data-mh="0.03" style="--x:0.306;--y:0.633;--w:0.2;--f:0.0305">LUNES</p>      <p class="txt tj-rev cor tinta dia" data-orden="6" style="--x:0.503;--y:0.629;--w:0.16;--f:0.1">22</p>      <p class="txt tj-rev cin tinta" data-orden="7" data-mh="0.05" style="--x:0.703;--y:0.6325;--w:0.22;--f:0.025">FEBRERO<br>2027</p>            <p class="txt tj-rev cin tinta lugar-c" data-orden="8" data-mh="0.03" style="--x:0.5037;--y:0.7005;--w:0.66;--f:0.028"><svg class="pin" viewBox="0 0 18 26" aria-hidden="true"><path fill="#9F742F" d="M9 0C4 0 0 4 0 9c0 6.8 9 17 9 17s9-10.2 9-17c0-5-4-9-9-9zm0 13.2A4.2 4.2 0 1 1 9 4.8a4.2 4.2 0 0 1 0 8.4z"/></svg>MONTERREY, NUEVO LEÓN</p>            <button class="play" type="button" aria-label="Reproducir la canción" style="left:45.6%;top:77.2%;width:8.8%;aspect-ratio:1"><span class="pausa"></span></button>
+    </div></div>
+    <div class="tj-desliza" aria-hidden="true"><svg viewBox="0 0 22 14"><path d="M2 12 L11 3 L20 12" fill="none" stroke="#fff6dc" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Desliza</div>
+  </section>
+
+  <!-- ==================== MENSAJE Y CUENTA REGRESIVA ==================== -->
+  <section class="sec" id="mensaje" data-perca=".115,.045">
+    <div class="hj-caja" style="--y0:0;--y1:0.985"><div class="hoja">      <img class="pz tj-rev" data-src="../crear/assets/temas/bosque-invierno/escena-faltan.webp?v=1796873196" width="699" height="1176" alt="" aria-hidden="true" draggable="false" data-pieza="escena-faltan" data-orden="9" style="left:1.59%;top:5.38%;width:97.02%;height:91.93%">      <i class="tj-luz" data-tipo="farol" style="left:5%;top:calc(7.5% - 6.5cqw);width:13%;aspect-ratio:1"></i><i class="tj-luz" data-tipo="farol" style="left:28.8%;top:calc(6.2% - 5cqw);width:10%;aspect-ratio:1"></i><i class="tj-luz" data-tipo="farol" style="left:58.2%;top:calc(5.5% - 5cqw);width:10%;aspect-ratio:1"></i><i class="tj-luz" data-tipo="farol" style="left:79.5%;top:calc(7.5% - 6.5cqw);width:13%;aspect-ratio:1"></i>      <p class="txt tj-rev scr oro frase-m" data-orden="10" data-mh="0.07" style="--x:0.5;--y:0.435;--w:0.78;--f:0.06">Haz de tu vida un sueño,<br>y de tu sueño una realidad</p>      <p class="txt tj-rev cor blanco" data-orden="11" data-mh="0.1" style="--x:0.5;--y:0.567;--w:0.6;--f:0.032" data-renglones="1">Hay momentos que merecen ser compartidos con las personas que amamos. Acompáñame a celebrar mis quince años en una noche llena de música, alegría y recuerdos para siempre.</p>      <h2 class="txt tj-rev tit oro" data-orden="12" data-mh="0.21" style="--x:0.5;--y:0.663;--w:0.84;--f:0.05">Faltan</h2>      <div class="cuenta tj-rev" data-orden="13">
+                <b id="cd" class="cor blanco num" style="left:24.7%;top:72.5%;font-size:calc(0.095 * 100cqw);font-weight:500">00</b>
+        <small class="cin blanco" style="left:24.7%;top:75.9%;font-size:calc(.021 * 100cqw);letter-spacing:.08em">DÍAS</small>
+                        <b id="ch" class="cor blanco num" style="left:41.5%;top:72.5%;font-size:calc(0.095 * 100cqw);font-weight:500">00</b>
+        <small class="cin blanco" style="left:41.5%;top:75.9%;font-size:calc(.021 * 100cqw);letter-spacing:.08em">HORAS</small>
+        <i class="cor blanco" aria-hidden="true" style="left:33.1%;top:72.2%;font-size:calc(.08 * 100cqw)">:</i>                <b id="cm" class="cor blanco num" style="left:58.5%;top:72.5%;font-size:calc(0.095 * 100cqw);font-weight:500">00</b>
+        <small class="cin blanco" style="left:58.5%;top:75.9%;font-size:calc(.021 * 100cqw);letter-spacing:.08em">MINUTOS</small>
+        <i class="cor blanco" aria-hidden="true" style="left:50.1%;top:72.2%;font-size:calc(.08 * 100cqw)">:</i>                <b id="cs" class="cor blanco num" style="left:75.3%;top:72.5%;font-size:calc(0.095 * 100cqw);font-weight:500">00</b>
+        <small class="cin blanco" style="left:75.3%;top:75.9%;font-size:calc(.021 * 100cqw);letter-spacing:.08em">SEGUNDOS</small>
+        <i class="cor blanco" aria-hidden="true" style="left:66.9%;top:72.2%;font-size:calc(.08 * 100cqw)">:</i>              </div>
+    </div></div>  </section>
+
+    <!-- ==================== MISA Y RECEPCIÓN ==================== -->
+  <section class="sec" id="evento" data-perca=".5,.405">
+    <div class="hj-caja" style="--y0:0.075;--y1:1"><div class="hoja">      <i class="tj-luz azul" style="left:29%;top:calc(48% - 21cqw);width:42%;aspect-ratio:1"></i>
+            <h2 class="txt tj-rev tit oro" data-orden="14" data-mh="0.2184" style="--x:0.5;--y:0.135;--w:0.84;--f:0.052">Misa</h2>      <i class="divisor tj-rev" aria-hidden="true" style="--y:0.175;--w:0.36"></i>      <p class="txt tj-rev cor blanco hora" data-orden="15" style="--x:0.5;--y:0.213;--w:0.7;--f:0.058">6:30 PM</p>      <p class="txt tj-rev cor blanco" data-orden="16" data-mh="0.035" style="--x:0.5;--y:0.2425;--w:0.94;--f:0.034">Parroquia de San Rafael</p>      <img class="pz tj-rev" data-src="../crear/assets/temas/bosque-invierno/etiqueta.webp?v=1794744960" width="459" height="143" alt="" aria-hidden="true" draggable="false" data-pieza="etiqueta" data-orden="17" style="left:16.47%;top:26.21%;width:63.76%;height:11.19%">      <a class="txt tj-rev cor it tinta" data-orden="18" style="--x:0.484;--y:0.323;--w:0.42;--f:0.05" href="https://www.google.com/maps/search/?api=1&amp;query=Parroquia%20de%20San%20Rafael%20Col.%20Centro%20%C2%B7%20Monterrey" target="_blank" rel="noopener">Ver ubicación</a>            <h2 class="txt tj-rev tit oro" data-orden="19" data-mh="0.2184" style="--x:0.5;--y:0.603;--w:0.84;--f:0.052">Recepción</h2>      <i class="divisor tj-rev" aria-hidden="true" style="--y:0.643;--w:0.36"></i>      <p class="txt tj-rev cor blanco hora" data-orden="20" style="--x:0.5;--y:0.681;--w:0.7;--f:0.058">8:00 PM</p>      <p class="txt tj-rev cor blanco" data-orden="21" data-mh="0.035" style="--x:0.5;--y:0.7105;--w:0.94;--f:0.034">Salón Cristal de Nieve</p>      <img class="pz tj-rev" data-src="../crear/assets/temas/bosque-invierno/etiqueta.webp?v=1794744960" width="459" height="143" alt="" aria-hidden="true" draggable="false" data-pieza="etiqueta" data-orden="22" style="left:16.47%;top:74.21%;width:63.76%;height:11.19%">      <a class="txt tj-rev cor it tinta" data-orden="23" style="--x:0.484;--y:0.803;--w:0.42;--f:0.05" href="https://www.google.com/maps/search/?api=1&amp;query=Sal%C3%B3n%20Cristal%20de%20Nieve%20Monterrey%2C%20Nuevo%20Le%C3%B3n" target="_blank" rel="noopener">Ver ubicación</a>            <img class="pz tj-rev" data-src="../crear/assets/temas/bosque-invierno/palacio.webp?v=1794744960" width="639" height="234" alt="" aria-hidden="true" draggable="false" data-pieza="palacio" data-orden="24" style="left:5.42%;top:37.7%;width:88.74%;height:18.31%">      <img class="pz tj-rev" data-src="../crear/assets/temas/bosque-invierno/ramo-izq.webp?v=1794744960" width="251" height="217" alt="" aria-hidden="true" draggable="false" data-pieza="ramo-izq" data-orden="25" style="left:0%;top:83.06%;width:34.86%;height:16.94%"><img class="pz tj-rev" data-src="../crear/assets/temas/bosque-invierno/ramo-der.webp?v=1794744960" width="261" height="238" alt="" aria-hidden="true" draggable="false" data-pieza="ramo-der" data-orden="26" style="left:63.76%;top:81.33%;width:36.24%;height:18.61%">    </div></div>  </section>
+  
+    <!-- ==================== RECUERDOS ==================== -->
+  <section class="sec" id="recuerdos" data-perca=".175,.3">
+    <div class="hj-caja" style="--y0:0.02;--y1:0.86"><div class="hoja">      <h2 class="txt tj-rev tit oro" data-orden="27" data-mh="0.2352" style="--x:0.5;--y:0.089;--w:0.92;--f:0.056">Mis recuerdos</h2>      <div class="foto tj-rev" data-orden="28" style="left:9.99%;top:12.1%;width:79.49%;height:53.41%;-webkit-mask-image:url('../crear/assets/temas/bosque-invierno/ventana-hueco.png?v=1794748193');mask-image:url('../crear/assets/temas/bosque-invierno/ventana-hueco.png?v=1794748193')"><img data-src="../crear/assets/fotos/reino-hielo-g1.webp?v=1790395287" alt="" draggable="false" style="object-position:50% 22%"></div>      <img class="pz tj-rev" data-src="../crear/assets/temas/bosque-invierno/ventana.webp?v=1794744960" width="572" height="683" alt="" aria-hidden="true" draggable="false" data-pieza="ventana" data-orden="29" style="left:9.99%;top:12.1%;width:79.49%;height:53.41%">      <div class="foto tj-rev" data-orden="30" style="left:16.58%;top:66.47%;width:63.87%;height:17.72%;-webkit-mask-image:url('../crear/assets/temas/bosque-invierno/marco-hueco.png?v=1794748193');mask-image:url('../crear/assets/temas/bosque-invierno/marco-hueco.png?v=1794748193')"><img data-src="../crear/assets/fotos/reino-hielo-g2.webp?v=1790395288" alt="" draggable="false" style="object-position:50% 40%"></div><img class="pz tj-rev" data-src="../crear/assets/temas/bosque-invierno/marco.webp?v=1794744960" width="460" height="226" alt="" aria-hidden="true" draggable="false" data-pieza="marco" data-orden="31" style="left:16.58%;top:66.47%;width:63.87%;height:17.72%">    </div></div>        <div class="mas-fotos">
+      <div class="mf tj-rev" data-orden="32"><div class="foto" style="-webkit-mask-image:url('../crear/assets/temas/bosque-invierno/marco-hueco.png?v=1794748193');mask-image:url('../crear/assets/temas/bosque-invierno/marco-hueco.png?v=1794748193')"><img data-src="../crear/assets/fotos/reino-hielo-g3.webp?v=1790395290" alt="" draggable="false" style="object-position:50% 35%"></div><img class="pz" data-src="../crear/assets/temas/bosque-invierno/marco.webp?v=1794744960" width="460" height="226" alt="" aria-hidden="true" draggable="false"></div><div class="mf tj-rev" data-orden="33"><div class="foto" style="-webkit-mask-image:url('../crear/assets/temas/bosque-invierno/marco-hueco.png?v=1794748193');mask-image:url('../crear/assets/temas/bosque-invierno/marco-hueco.png?v=1794748193')"><img data-src="../crear/assets/fotos/reino-hielo-g4.webp?v=1790395292" alt="" draggable="false" style="object-position:50% 35%"></div><img class="pz" data-src="../crear/assets/temas/bosque-invierno/marco.webp?v=1794744960" width="460" height="226" alt="" aria-hidden="true" draggable="false"></div>    </div>
+      </section>
+  
+    <!-- ==================== REGALOS: LLUVIA DE SOBRES ==================== -->
+  <section class="sec" id="regalos" data-perca=".5,.118" data-sobres="[[&quot;../crear/assets/temas/bosque-invierno/sobre-1.webp?v=1794744960&quot;,0.1413],[&quot;../crear/assets/temas/bosque-invierno/sobre-2.webp?v=1794744960&quot;,0.1318],[&quot;../crear/assets/temas/bosque-invierno/sobre-3.webp?v=1794744960&quot;,0.1254],[&quot;../crear/assets/temas/bosque-invierno/sobre-4.webp?v=1794744960&quot;,0.0521],[&quot;../crear/assets/temas/bosque-invierno/sobre-5.webp?v=1794744960&quot;,0.0531]]">
+    <div class="hj-caja" style="--y0:0.09;--y1:0.95"><div class="hoja">      <div class="sobres atras"></div>
+      <img class="pz tj-rev" data-src="../crear/assets/temas/bosque-invierno/tarjeta-lluvia.webp?v=1796873196" width="585" height="1049" alt="" aria-hidden="true" draggable="false" data-pieza="tarjeta-lluvia" data-orden="34" style="left:8.4%;top:11.31%;width:81.3%;height:82.05%">      <h2 class="txt tj-rev tit tinta-t" data-orden="35" data-mh="0.2184" style="--x:0.5;--y:0.293;--w:0.7;--f:0.052">Lluvia de sobres</h2>      <p class="txt tj-rev cor tinta" data-orden="36" data-mh="0.13" style="--x:0.5;--y:0.47;--w:0.575;--f:0.04" data-renglones="1">Lo más importante para mí es tu presencia en esta fecha tan especial. Si deseas tenerme un detalle, agradezco tu contribución con una lluvia de sobres en la recepción.</p>            <a class="txt tj-rev cor it tinta" data-orden="37" data-mh="0.06" style="--x:0.5;--y:0.664;--w:0.42;--f:0.039" href="https://www.amazon.com.mx/registries" target="_blank" rel="noopener">Mesa de regalos</a>            <div class="sobres delante"></div>
+    </div></div>  </section>
+  
+    <!-- ==================== VESTIMENTA Y COLORES ==================== -->
+  <section class="sec" id="vestimenta" data-perca=".5,.457">
+    <div class="hj-caja" style="--y0:0.04;--y1:0.86"><div class="hoja">            <h2 class="txt tj-rev tit oro" data-orden="38" data-mh="0.21" style="--x:0.5;--y:0.097;--w:0.62;--f:0.05">Código de vestimenta</h2>      <p class="txt tj-rev cin oro formal" data-orden="39" data-mh="0.05" style="--x:0.5;--y:0.17;--w:0.86;--f:0.058">FORMAL</p>      <img class="pz tj-rev" data-src="../crear/assets/temas/bosque-invierno/iconos-vestimenta.webp?v=1794744960" width="287" height="124" alt="" aria-hidden="true" draggable="false" data-pieza="iconos-vestimenta" data-orden="40" style="left:28.8%;top:19.75%;width:39.85%;height:9.69%">      <p class="txt tj-rev cor blanco" data-orden="41" data-mh="0.05" style="--x:0.5;--y:0.308;--w:0.98;--f:0.036">Damas: vestido largo · Caballeros: traje oscuro</p>                        <img class="pz tj-rev" data-src="../crear/assets/temas/bosque-invierno/banda-colores.webp?v=1794745411" width="720" height="552" alt="" aria-hidden="true" draggable="false" data-pieza="banda-colores" data-orden="42" style="left:0%;top:44.66%;width:100%;height:43.15%">      <h2 class="txt tj-rev tit tinta-t" data-orden="43" data-mh="0.21" style="--x:0.5;--y:0.535;--w:0.8;--f:0.05">Colores reservados</h2>      <div class="colores tj-rev" data-orden="44" style="--y:.596" aria-hidden="true"><i class="claro" style="--c:#F3E9DC"></i><i style="--c:#E6C89A"></i><i style="--c:#C9A34E"></i><i style="--c:#C9C3D8"></i><i style="--c:#9C8AC4"></i><i style="--c:#1F2F5C"></i></div>
+      <p class="txt tj-rev cor it tinta" data-orden="45" data-mh="0.06" style="--x:0.5;--y:0.702;--w:0.7;--f:0.034" data-renglones="1">Estos colores están reservados para la quinceañera, sus papás y su corte de honor.</p>          </div></div>  </section>
+  
+    <!-- ==================== FAMILIA Y PADRINOS ==================== -->
+  <section class="sec flujo" id="familia">
+    <div class="tj-rev" data-orden="0">
+            <h2><span class="tit oro">Con la bendición de</span></h2>
+      <p class="nom">Andrea Salinas</p>      <p class="nom">Ricardo Ibarra</p>            <p class="rol">Padrinos de velación</p><p class="nom">Sofía y Daniel Ortega</p>      <i class="divisor" aria-hidden="true" style="--w:.38"></i>
+    </div>
+  </section>
+  
+    <!-- ==================== PROGRAMA ==================== -->
+  <section class="sec flujo" id="programa">
+    <div class="tj-rev" data-orden="0">
+      <h2><span class="tit oro">Programa</span></h2>
+      <ul><li><b>6:30 PM</b><span>Misa</span></li><li><b>8:00 PM</b><span>Recepción</span></li><li><b>9:00 PM</b><span>Vals</span></li><li><b>10:00 PM</b><span>¡A bailar!</span></li></ul>
+      <i class="divisor" aria-hidden="true" style="--w:.38"></i>
+    </div>
+  </section>
+  
+  
+  <!-- ==================== CONFIRMAR ==================== -->
+  <section class="sec rsvp" id="confirmar" data-perca=".5,.315">
+    <div class="hj-caja" style="--y0:-0.085;--y1:0.61"><div class="hoja">      <img class="pz tj-rev" data-src="../crear/assets/temas/bosque-invierno/tarjeta-confirma.webp?v=1796873196" width="716" height="818" alt="" aria-hidden="true" draggable="false" data-pieza="tarjeta-confirma" data-orden="46" style="left:0.53%;top:0%;width:99.47%;height:63.94%">      <i class="tj-luz" data-tipo="sello" style="left:42%;top:calc(33% - 8cqw);width:16%;aspect-ratio:1"></i>
+      <h2 class="txt tj-rev tit tinta-t" data-orden="47" data-mh="0.21" style="--x:0.5;--y:0.148;--w:0.6;--f:0.05">Confirma tu asistencia</h2>      <p class="txt tj-rev cor tinta fuerte" data-orden="48" data-mh="0.05" style="--x:0.5;--y:0.238;--w:0.86;--f:0.045">Antes del 15 de febrero</p>      <img class="tarjetita" data-src="../crear/assets/temas/bosque-invierno/confirma-tarjetita.webp?v=1794745054" alt="" aria-hidden="true" style="left:30%;top:27%;width:40%">
+      <button class="sobre-toque" type="button" id="sobreConfirmar" aria-label="Abrir el sobre para confirmar" style="left:24%;top:26%;width:52%;height:17%"></button>
+      <a class="txt tj-rev cin oro osc btn-conf" data-orden="49" style="--x:0.5;--y:0.457;--w:0.86;--f:0.035" id="rsvp" href="https://wa.me/573000000000?text=Hola%2C%20confirmo%20mi%20asistencia%20a%20los%20XV%20a%C3%B1os%20de%20Valeria" target="_blank" rel="noopener">Confirmar asistencia</a>      <p class="txt tj-rev cor it tinta" data-orden="50" data-mh="0.05" style="--x:0.5;--y:0.572;--w:0.72;--f:0.034">Comparte tus fotos de la fiesta</p>    </div></div>  </section>
+
+  <!-- ==================== CIERRE: EL CASTILLO ==================== -->
+  <section class="sec" id="cierre" data-perca=".5,.6" data-final="1">
+    <img class="fondo-ext" data-src="../crear/assets/temas/bosque-invierno/fondo-final.webp?v=1794744960" alt="" aria-hidden="true">
+    <div class="hj-caja" style="--y0:0;--y1:1"><div class="hoja">      <p class="txt tj-rev scr blanco" data-orden="51" data-mh="0.12" style="--x:0.5;--y:0.2;--w:0.74;--f:0.07">No puedo esperar a celebrar contigo</p>      <p class="txt tj-rev scr oro" data-orden="52" data-mh="0.05" style="--x:0.5;--y:0.29;--w:0.86;--f:0.056">Con amor, Valeria</p>    </div></div>  </section>
+  
+</main>
+<canvas id="brillos" aria-hidden="true"></canvas>
+<div id="guiaCapa" aria-hidden="true"></div>
+<button class="guia-toque" type="button" id="guiaToque" aria-label="Tocar la mariposa"></button>
+<div id="entrada" class="fondo" aria-label="Toca el sello para abrir"></div>
+<script>
+window.PIEZAS="../crear/assets/temas/bosque-invierno/";
+window.DERIVADOS="../crear/assets/temas/bosque-invierno/";
+window.MARIPOSA="dorada";
+window.ENTRADA_SOBRE_PAGINA=true;
+window.INTRO_VIDEO="../crear/assets/temas/bosque-invierno/intro-luz.mp4?v=1794750772";
+window.INTRO_VIDEO_LITE="";
+window.VIDEO="../crear/assets/temas/bosque-invierno/apertura.mp4?v=1794750769";
+window.VIDEO_WEBM="";
+window.VIDEO_POSTER="../crear/assets/temas/bosque-invierno/apertura-poster.webp?v=1794750771";
+window.VIDEO_LITE="";
+window.VIDEO_MS=6400;
+window.ENTRADA_ARCHIVOS={"sobre-encendido.webp":"../crear/assets/temas/bosque-invierno/sobre-encendido.webp?v=1794744960","sobre-apagado.webp":"../crear/assets/temas/bosque-invierno/sobre-apagado.webp?v=1794744960","sobre-abierto.webp":"../crear/assets/temas/bosque-invierno/sobre-abierto.webp?v=1794744960","ala-izq.webp":"../crear/assets/temas/bosque-invierno/ala-izq.webp?v=1794744960","ala-der.webp":"../crear/assets/temas/bosque-invierno/ala-der.webp?v=1794744960","ala-izq-blanca.webp":"../crear/assets/temas/bosque-invierno/ala-izq-blanca.webp?v=1794744960","ala-der-blanca.webp":"../crear/assets/temas/bosque-invierno/ala-der-blanca.webp?v=1794744960","humo-1.webp":"../crear/assets/temas/bosque-invierno/humo-1.webp?v=1794744960","humo-2.webp":"../crear/assets/temas/bosque-invierno/humo-2.webp?v=1794744960","humo-3.webp":"../crear/assets/temas/bosque-invierno/humo-3.webp?v=1794744960","humo-4.webp":"../crear/assets/temas/bosque-invierno/humo-4.webp?v=1794744960","humo-5.webp":"../crear/assets/temas/bosque-invierno/humo-5.webp?v=1794744960","humo-6.webp":"../crear/assets/temas/bosque-invierno/humo-6.webp?v=1794744960","humo-7.webp":"../crear/assets/temas/bosque-invierno/humo-7.webp?v=1794744960","humo-8.webp":"../crear/assets/temas/bosque-invierno/humo-8.webp?v=1794744960","humo-cierre-1.webp":"../crear/assets/temas/bosque-invierno/humo-cierre-1.webp?v=1794750972","humo-cierre-2.webp":"../crear/assets/temas/bosque-invierno/humo-cierre-2.webp?v=1794750977","humo-cierre-3.webp":"../crear/assets/temas/bosque-invierno/humo-cierre-3.webp?v=1794750982","humo-cierre-4.webp":"../crear/assets/temas/bosque-invierno/humo-cierre-4.webp?v=1794750987","humo-cierre-5.webp":"../crear/assets/temas/bosque-invierno/humo-cierre-5.webp?v=1794750991","humo-cierre-6.webp":"../crear/assets/temas/bosque-invierno/humo-cierre-6.webp?v=1794750995","humo-cierre-7.webp":"../crear/assets/temas/bosque-invierno/humo-cierre-7.webp?v=1794750998","humo-cierre-8.webp":"../crear/assets/temas/bosque-invierno/humo-cierre-8.webp?v=1794751002","intro-poster.webp":"../crear/assets/temas/bosque-invierno/intro-poster.webp?v=1794750784","solapa.webp":"../crear/assets/temas/bosque-invierno/sobre-solapa.webp?v=1794744960","cuerpo.webp":"../crear/assets/temas/bosque-invierno/sobre-cuerpo.webp?v=1794744960","sello.webp":"../crear/assets/temas/bosque-invierno/sobre-sello.webp?v=1794744960","etiqueta.webp":"../crear/assets/temas/bosque-invierno/sobre-etiqueta.webp?v=1794744960","orden.png":"../crear/assets/temas/bosque-invierno/luz-orden.png?v=1794744960","zonas.png":"../crear/assets/temas/bosque-invierno/luz-zonas.png?v=1794744960"};
+window.ENTRADA_MEDIDAS={"sello_caja":[260,656,461,851],"etiqueta_caja":[258,835,462,1143],"sello_centro":[360.5,753.5],"argolla":[360,836,849],"W":720,"H":1280,"filo":{"izq":[451.27531864673495,1.161345397324942],"der":[1273.0655515342257,-1.143911880409127],"vertice":[356.48525690601525,865.2778309687352],"puntos":[124,124]},"filo_frac":{"izq_y0":0.35255884269276166,"izq_pend":0.6532567859952798,"der_y720":0.35113202940597993,"der_pend":-0.6434504327301339,"vertice":[0.49511841236946563,0.6759983054443244]},"solapa_poligono":[[0,0],[1,0],[1,0.35113202940597993],[0.49511841236946563,0.6759983054443244],[0,0.35255884269276166]],"sello_recorte":[227,623,494,884],"etiqueta_recorte":[225,802,495,1176],"estrellas":[[0.42236995697021484,0.23699136078357697],[0.5024471282958984,0.21838083863258362],[0.5820133686065674,0.23774534463882446]],"diferencia_cuerpo_abierto":1.48,"humo_video":{"medio":[104,158,188],"tenue":[72,126,160],"denso":[152,198,220]}};
+/* la invitación se abre cuando el velo del sobre deja ver la página (la entrada avisa con «libre») */
+window.__iyAnimarApertura = function (fin) { window.__iyFinApertura = fin; if (window.__iyLibre) fin(); };
+</script>
+<script src="../crear/assets/temas/bosque-invierno/entrada.js?v=1794745382"></script>
+<script src="../crear/assets/temas/bosque-invierno/tarjeta.js?v=1794869047"></script>
+<script>
+(function(){
+  'use strict';
+  var FECHA = '2027-02-22T20:00:00';
+  var portada = document.getElementById('portada');
+  var abierto = false;
+
+  function fin(){
+    document.body.classList.remove('cerrado');
+    if (portada) {
+      portada.classList.add('fuera');
+      setTimeout(function(){ portada.style.display = 'none'; }, 1100);
+    }
+    if (window.IYFX) window.IYFX.evento('abrir');
+  }
+  function abrir(){
+    if (abierto) return; abierto = true;
+    /* La música arranca AQUÍ, dentro del toque: Safari no deja sonar audio
+       que empiece después (la animación del sobre tarda 2 s en llamar a fin) */
+    if (window.__iyMusica) { try { window.__iyMusica(); } catch (e) {} }
+    if (typeof window.__iyAnimarApertura === 'function') window.__iyAnimarApertura(fin);
+    else fin();
+  }
+  document.querySelectorAll('[data-abrir]').forEach(function(b){ b.addEventListener('click', abrir); });
+
+  /* 2026-12-03 (hora-evento): la hora del evento en la zona del LUGAR de la fiesta (el ISO trae su desfase, crear/zona-evento.php): llega a cero en el mismo instante en cualquier teléfono. Sin desfase, como el 28-11: la hora del teléfono que mira */
+  function iyHoraLocal(s){ var t = /[+-]\d{2}:\d{2}$|Z$/.test(String(s)) ? new Date(s).getTime() : NaN; if (!isNaN(t)) return t; var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{1,2}):(\d{2})/.exec(String(s)); return m ? new Date(+m[1], m[2] - 1, +m[3], +m[4], +m[5], 0).getTime() : new Date(s).getTime(); }
+  var objetivo = iyHoraLocal(FECHA);
+  function pad(n){ return String(n).padStart(2,'0'); }
+  function tic(){
+    var falta = objetivo - Date.now(), ids = ['cd','ch','cm','cs'];
+    if (falta <= 0) { ids.forEach(function(i){ var el=document.getElementById(i); if(el) el.textContent='00'; }); return; }
+    var v = [Math.floor(falta/864e5), Math.floor(falta%864e5/36e5), Math.floor(falta%36e5/6e4), Math.floor(falta%6e4/1e3)];
+    ids.forEach(function(id,i){ var el=document.getElementById(id); if(el) el.textContent=pad(v[i]); });
+  }
+  tic(); setInterval(tic, 1000);
+
+  
+  var pedidas = false;
+  function adelantar(){
+    if (pedidas) return; pedidas = true;
+    var c = [].slice.call(document.querySelectorAll('img[loading="lazy"]'));
+    function sig(){
+      var im = c.shift(), ya = false;
+      if (!im) return;
+      function listo(){ if (ya) return; ya = true; sig(); }
+      im.addEventListener('load', listo, {once: true}); im.addEventListener('error', listo, {once: true});
+      setTimeout(listo, 5000);
+      im.loading = 'eager';
+      if (im.complete && im.naturalWidth) listo();
+    }
+    sig(); sig(); sig();
+  }
+  document.querySelectorAll('[data-abrir]').forEach(function(b){ b.addEventListener('click', function(){ setTimeout(adelantar, 400); }); });
+  if (document.readyState === 'complete') setTimeout(adelantar, 700); else window.addEventListener('load', function(){ setTimeout(adelantar, 700); }, {once: true});
+
+  /* threshold bajo: los bloques más altos que la pantalla también se revelan */
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(en){ if (en.isIntersecting) { en.target.classList.add('visto'); io.unobserve(en.target); } });
+  }, {threshold:.08, rootMargin:'0px 0px -4% 0px'});
+  document.querySelectorAll('.rev').forEach(function(el){ io.observe(el); });
+})();
+</script>
+<script>
+(function(){
+  'use strict';
+  /* f: suena() ¿ya suena?, quiere() ¿la apertura ya la pidió?, propia = la función de este reproductor, toca() intenta sonar */
+  function insistir(f){
+    function t(ev){
+      if (f.suena()) return;
+      var el = ev.target;
+      if (el && el.closest && el.closest('#musica,a[href],input,textarea,select')) return;
+      if (document.body.classList.contains('cerrado') ? window.__iyMusica !== f.propia : !f.quiere()) return;
+      f.toca();
+    }
+    ['touchend', 'click', 'keydown'].forEach(function(e){ document.addEventListener(e, t, true); });
+  }
+  var PRE = true, b = document.getElementById('musica'), yt = window.__iyYT;
+  if (!b) return;
+  var rep = null, listo = false, quiere = false, sonando = false, vigia = null, tAnt = -1, tClic = 0, reint = 0;
+  function icono(on){
+    b.classList.toggle('sonando', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (on) b.classList.remove('espera');
+  }
+  function marcar(on){ sonando = on; icono(on); if (on) clearTimeout(vigia); }
+  /* 2026-12-09 (pedido: «cuando suena igual el ícono se ve como si la música estuviera apagada»): el aviso de YouTube a veces llega tarde o se
+     pierde cuando el celular está ocupado con la apertura; cada segundo se mira de verdad si la canción va corriendo y el ícono lo sigue. */
+  function mirar(){
+    if (!listo || Date.now() - tClic < 1500) { tAnt = -1; return; }
+    var s, t;
+    try { s = rep.getPlayerState(); t = rep.getCurrentTime() || 0; } catch (e) { return; }
+    var corre = s === 1 || (tAnt >= 0 && t > tAnt + .2 && t < tAnt + 5);
+    tAnt = t;
+    if (corre && !sonando) marcar(true); else if (!corre && s === 2 && sonando) marcar(false);
+  }
+  setInterval(mirar, 1000);
+  /* El ícono se prende un momentito DESPUÉS del toque (2026-12-09): si algo aparece en pantalla mientras el dedo toca, el iPhone puede tomar ese
+     toque como «pasar por encima» y no hacer el clic (los juegos de la invitación no respondían). */
+  function dale(){ tClic = Date.now(); rep.playVideo(); setTimeout(function(){ if (quiere) icono(true); }, 450); vigilar(); }
+  /* Si en 4 s no arrancó (iPhone), el botón invita a tocarlo */
+  function vigilar(){ clearTimeout(vigia); vigia = setTimeout(function(){ if (!sonando) { icono(false); b.classList.add('espera'); } }, 4000); }
+  function montar(){
+    if (rep || !window.YT || !YT.Player) return;
+    rep = new YT.Player('ytplayer', { events: {
+      onReady: function(){ listo = true; soltar(true); if (quiere) dale(); },
+      onStateChange: function(ev){ if (ev.data === 1) marcar(true); else if (ev.data === 2 || ev.data === 0) marcar(false); if (ev.data === 0 && quiere) { try { rep.seekTo(6); rep.playVideo(); } catch (e) {} } },
+      /* Video borrado, privado o que no deja insertarse: no hay nada que sonar, así que el botón se retira en vez de quedarse pidiendo toques */
+      onError: function(ev){ if (ev && ev.data >= 100) { clearTimeout(vigia); b.style.display = 'none'; soltar(false); } }
+    } });
+  }
+  function cargar(){ if (yt) yt.cargar(); }
+  if (yt) { yt.al = function(){ if (yt.mal) { soltar(false); b.classList.add('espera'); } else montar(); }; if (yt.api || yt.mal) yt.al(); }
+  window.__iyMusica = function(){
+    quiere = true;
+    if (listo) dale(); else { cargar(); vigilar(); }
+  };
+  insistir({ suena: function(){ return sonando; }, quiere: function(){ return quiere; }, propia: window.__iyMusica, toca: window.__iyMusica });
+  b.addEventListener('click', function(){
+    if (!listo) { if (yt && yt.mal && reint < 3) { reint++; yt.mal = false; yt.ya = false; } window.__iyMusica(); return; }
+    tClic = Date.now();
+    if (b.classList.contains('sonando')) { quiere = false; clearTimeout(vigia); rep.pauseVideo(); marcar(false); } else { quiere = true; dale(); }
+  });
+  /* 2026-12-09 (pedido: «todas las invitaciones deben sonar automáticamente»). LA PUERTA: si tocan la portada cuando la canción todavía no está
+     lista, ese toque no la abre (la invitación quedaría muda): sale «Preparando tu canción…» y, apenas está, «¡Lista! Toca la pantalla». Así el
+     toque que abre es el mismo que hace sonar. Como mucho 7 s desde que se pintó la página; después se abre igual y el siguiente toque la arranca. */
+  var EV = ['pointerdown','pointerup','mousedown','mouseup','touchstart','touchmove','touchend','click'], puesta = false, nota = null, tope = null, toque = null;
+  function aviso(t, clase){
+    if (!nota) {
+      nota = document.createElement('div'); nota.id = 'iyCancion'; nota.setAttribute('role', 'status');
+      nota.style.cssText = 'position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;z-index:2147483000;pointer-events:none;'
+        + 'max-width:86vw;padding:13px 20px;border-radius:40px;background:rgba(20,16,20,.86);color:#fff;font:600 15px/1.2 system-ui,sans-serif;text-align:center;'
+        + 'letter-spacing:.01em;text-transform:none;box-shadow:0 8px 26px rgba(0,0,0,.35);opacity:0;transition:opacity .25s ease';
+      document.body.appendChild(nota); nota.offsetWidth;
+    }
+    nota.textContent = t; nota.style.opacity = 1;
+  }
+  function quitar(){ if (nota) nota.style.opacity = 0; }
+  function frenar(ev){
+    if (!document.body.classList.contains('cerrado')) { soltar(false); return; }
+    var el = ev.target;
+    if (el && el.closest && el.closest('#musica,a[href]')) return;
+    ev.stopImmediatePropagation();
+    if (ev.cancelable && ev.type !== 'touchmove') ev.preventDefault();
+    if (ev.type === 'touchend' || ev.type === 'click' || ev.type === 'pointerup') {
+      var c = ev.changedTouches && ev.changedTouches[0] ? ev.changedTouches[0] : ev;
+      toque = { x: c.clientX, y: c.clientY, el: el && el.nodeType === 1 ? el : null };
+      aviso("Preparando tu canción…");
+    }
+  }
+  /* 2026-12-17 (pedido: «arregla la falla de YouTube»): si la canción no va a estar (YouTube bloqueado, caído o muy lento), el toque que se
+     retuvo no se pierde: se repite solo en el mismo punto y la invitación abre sin pedir otro. Con la canción lista sigue igual que antes:
+     se pide el toque, porque es el que la hace sonar en el iPhone. */
+  function repetir(){
+    var g = toque; toque = null; if (!g) return false;
+    var el = document.elementFromPoint(g.x, g.y) || g.el; if (!el) return false;
+    var o = { bubbles: true, cancelable: true, composed: true, view: window, clientX: g.x, clientY: g.y, button: 0, detail: 1 }, P = window.PointerEvent;
+    function va(C, n, x){ var k = {}, q; for (q in o) k[q] = o[q]; for (q in x) k[q] = x[q]; try { el.dispatchEvent(new C(n, k)); } catch (e) {} }
+    if (P) va(P, 'pointerdown', { pointerId: 1, pointerType: 'touch', isPrimary: true, buttons: 1 });
+    va(MouseEvent, 'mousedown', { buttons: 1 });
+    if (P) va(P, 'pointerup', { pointerId: 1, pointerType: 'touch', isPrimary: true });
+    va(MouseEvent, 'mouseup', {}); va(MouseEvent, 'click', {});
+    return true;
+  }
+  function soltar(ok){
+    if (!puesta) return; puesta = false; clearTimeout(tope);
+    EV.forEach(function(e){ window.removeEventListener(e, frenar, true); });
+    if (!nota) return;
+    if (!document.body.classList.contains('cerrado')) { quitar(); return; }
+    if (!ok && toque) { quitar(); setTimeout(repetir, 30); return; }
+    aviso("¡Lista! Toca la pantalla"); setTimeout(quitar, 4000);
+    window.addEventListener('click', quitar, { capture: true, once: true });
+  }
+  if (PRE && yt && !yt.mal && !listo && document.body.classList.contains('cerrado')) {
+    puesta = true;
+    EV.forEach(function(e){ window.addEventListener(e, frenar, { capture: true, passive: false }); });
+    tope = setTimeout(function(){ soltar(false); }, 7000);
+  }
+})();
+</script>
+<!-- InvitaciónYa: confirmación de asistencia, saludo y vistas (crear/tpl/_rsvp.php) -->
+<style id="iyr-css">#iyr-hoja,#iyr-hoja *{box-sizing:border-box;text-shadow:none;-webkit-text-stroke:0;animation:none;float:none;word-spacing:normal;font-variant:normal}
+#iyr-hoja{position:fixed;inset:0;z-index:2147483000;display:none;font-family:'Cormorant Garamond',system-ui,-apple-system,sans-serif;-webkit-text-size-adjust:100%}
+#iyr-hoja.iyr-ver{display:block}
+#iyr-hoja .iyr-velo{position:absolute;inset:0;background:rgba(18,10,16,0.55);opacity:0;transition:opacity .22s ease}
+#iyr-hoja.iyr-in .iyr-velo{opacity:1}
+#iyr-hoja .iyr-panel{position:absolute;left:0;right:0;bottom:0;max-height:92vh;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  background:#0A1733;color:#FFFFFF;border-radius:22px 22px 0 0;padding:10px 20px calc(22px + env(safe-area-inset-bottom));margin:0;
+  box-shadow:0 -18px 50px rgba(0,0,0,.28);transform:translateY(100%);transition:transform .28s cubic-bezier(.16,1,.3,1);text-align:left;
+  font:400 16px/1.45 'Cormorant Garamond',system-ui,-apple-system,sans-serif;letter-spacing:normal;text-transform:none}
+#iyr-hoja.iyr-in .iyr-panel{transform:none}
+#iyr-hoja .iyr-asa{display:block;width:42px;height:5px;border-radius:5px;background:rgba(255,255,255,0.16);margin:0 auto 12px;pointer-events:none}
+#iyr-hoja .iyr-x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#FFFFFF;font:400 26px/1 system-ui,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;margin:0}
+#iyr-hoja .iyr-cejas{display:block;margin:4px 46px 4px 0;font:700 12px/1.3 'Cormorant Garamond',system-ui,-apple-system,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#FFFFFF}
+#iyr-hoja .iyr-tit{display:block;margin:0 46px 6px 0;padding:0;font:400 26px/1.15 'Cinzel',Georgia,serif;color:#FFFFFF;letter-spacing:normal;text-transform:none;outline:none;text-align:left;border:0;background:none}
+#iyr-hoja .iyr-chip{display:inline-flex;align-items:center;gap:6px;margin:6px 0 2px;padding:6px 12px;border-radius:999px;background:rgba(201,154,66,0.1);color:#FFFFFF;font:600 14px/1.3 'Cormorant Garamond',system-ui,-apple-system,sans-serif}
+#iyr-hoja .iyr-aviso{display:block;margin:12px 0 0;padding:10px 12px;border-radius:12px;background:rgba(201,154,66,0.1);color:#FFFFFF;font:400 14px/1.45 'Cormorant Garamond',system-ui,-apple-system,sans-serif;border:0}
+#iyr-hoja .iyr-lb{display:block;margin:18px 0 8px;padding:0;font:700 15px/1.3 'Cormorant Garamond',system-ui,-apple-system,sans-serif;color:#FFFFFF;letter-spacing:normal;text-transform:none}
+#iyr-hoja .iyr-dos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0}
+#iyr-hoja .iyr-op{display:flex;align-items:center;justify-content:center;min-height:54px;margin:0;padding:10px 12px;border-radius:14px;border:1.5px solid rgba(255,255,255,0.16);background:transparent;color:#FFFFFF;
+  font:600 16px/1.2 'Cormorant Garamond',system-ui,-apple-system,sans-serif;text-align:center;cursor:pointer;letter-spacing:normal;text-transform:none;box-shadow:none;width:auto;height:auto}
+#iyr-hoja .iyr-op[aria-checked="true"]{border-color:#C99A42;background:rgba(201,154,66,0.1);box-shadow:inset 0 0 0 1px #C99A42}
+#iyr-hoja .iyr-paso{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0}
+#iyr-hoja .iyr-pasoc{display:inline-flex;align-items:center;border:1.5px solid rgba(255,255,255,0.16);border-radius:14px;overflow:hidden;margin:0;padding:0;background:transparent}
+#iyr-hoja .iyr-pasoc button{width:48px;height:48px;border:0;margin:0;padding:0;background:transparent;color:#FFFFFF;font:400 24px/1 system-ui,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:0;box-shadow:none}
+#iyr-hoja .iyr-pasoc button:disabled{opacity:.3;cursor:default}
+#iyr-hoja .iyr-pasoc output{min-width:46px;text-align:center;font:700 19px/48px 'Cormorant Garamond',system-ui,-apple-system,sans-serif;color:#FFFFFF;border-left:1px solid rgba(255,255,255,0.16);border-right:1px solid rgba(255,255,255,0.16)}
+#iyr-hoja .iyr-de{font:400 14px/1.3 'Cormorant Garamond',system-ui,-apple-system,sans-serif;color:#FFFFFF}
+#iyr-hoja .iyr-uno{display:block;margin:12px 0 0;padding:0}
+#iyr-hoja .iyr-sub{display:block;font:600 14px/1.3 'Cormorant Garamond',system-ui,-apple-system,sans-serif;color:#FFFFFF;margin:0 0 6px}
+#iyr-hoja .iyr-col{display:flex;flex-direction:column;margin:0}
+#iyr-hoja .iyr-inp{display:block;width:100%;margin:0;padding:12px 14px;border-radius:12px;border:1.5px solid rgba(255,255,255,0.16);background:#fff;color:#1d1418;font:400 16px/1.4 'Cormorant Garamond',system-ui,-apple-system,sans-serif;
+  -webkit-appearance:none;appearance:none;box-shadow:none;outline:none;text-transform:none;letter-spacing:normal;height:auto;min-height:48px}
+#iyr-hoja textarea.iyr-inp{min-height:84px;resize:vertical}
+#iyr-hoja .iyr-inp:focus{border-color:#C99A42;box-shadow:0 0 0 3px rgba(201,154,66,0.1)}
+#iyr-hoja .iyr-err{display:block;margin:8px 0 0;font:600 14px/1.4 'Cormorant Garamond',system-ui,-apple-system,sans-serif;color:#b3243c}
+#iyr-hoja .iyr-err:empty{display:none}
+#iyr-hoja .iyr-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;margin:18px 0 0;padding:12px 18px;border:0;border-radius:999px;background:#C99A42;color:#0A1733;
+  font:700 16px/1.2 'Cormorant Garamond',system-ui,-apple-system,sans-serif;text-decoration:none;cursor:pointer;letter-spacing:.01em;text-transform:none;box-shadow:0 10px 24px -12px rgba(0,0,0,.45)}
+#iyr-hoja .iyr-btn[disabled]{opacity:.65;cursor:default}
+#iyr-hoja .iyr-btn.iyr-wa{background:#13803f;color:#fff}
+#iyr-hoja .iyr-btn.iyr-sec{background:transparent;color:#FFFFFF;border:1.5px solid rgba(255,255,255,0.16);box-shadow:none;margin-top:10px}
+#iyr-hoja .iyr-link{display:block;margin:14px auto 0;padding:8px;border:0;background:none;color:#FFFFFF;font:600 15px/1.3 'Cormorant Garamond',system-ui,-apple-system,sans-serif;text-decoration:underline;cursor:pointer;text-align:center}
+#iyr-hoja .iyr-ok{display:flex;align-items:center;justify-content:center;width:56px;height:56px;margin:8px auto 10px;border-radius:50%;background:rgba(201,154,66,0.1);color:#C99A42}
+#iyr-hoja .iyr-centro{text-align:center}
+#iyr-hoja .iyr-centro .iyr-tit{margin-right:0;text-align:center}
+#iyr-hoja .iyr-txt{display:block;margin:6px 0 0;font:400 16px/1.5 'Cormorant Garamond',system-ui,-apple-system,sans-serif;color:#FFFFFF}
+#iyr-hoja .iyr-cita{display:block;margin:10px 0 0;padding:10px 12px;border-left:3px solid rgba(201,154,66,0.55);font:italic 400 15px/1.45 'Cormorant Garamond',system-ui,-apple-system,sans-serif;color:#FFFFFF;white-space:pre-wrap;overflow-wrap:anywhere;text-align:left}
+#iyr-hoja .iyr-trampa{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+#iyr-hoja [hidden]{display:none!important}
+#iyr-hoja :focus-visible{outline:3px solid rgba(201,154,66,0.55);outline-offset:2px}
+#iyr-tit:focus,#iyr-tit:focus-visible{outline:none}   /* el título recibe el foco al abrir (lectores de pantalla), pero no es un control: sin anillo */
+@media (min-width:640px){
+  #iyr-hoja .iyr-panel{left:50%;right:auto;bottom:auto;top:50%;width:440px;max-height:88vh;border-radius:22px;transform:translate(-50%,-46%);opacity:0;transition:transform .25s ease,opacity .25s ease}
+  #iyr-hoja.iyr-in .iyr-panel{transform:translate(-50%,-50%);opacity:1}
+  #iyr-hoja .iyr-asa{display:none}
+}
+@media (prefers-reduced-motion:reduce){#iyr-hoja .iyr-panel,#iyr-hoja .iyr-velo{transition:none!important}}
+html.iyr-bloq,html.iyr-bloq body{overflow:hidden!important}
+.iyr-para{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 12px);z-index:999;transform:translateX(-50%);max-width:min(86vw,420px);padding:7px 15px;border-radius:999px;
+  background:rgba(255,255,255,.93);color:#2b1d26;font:400 13.5px/1.3 'Cormorant Garamond',system-ui,-apple-system,sans-serif;letter-spacing:.01em;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.18);pointer-events:none;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity .5s ease}
+.iyr-para.iyr-abajo{top:auto;bottom:calc(env(safe-area-inset-bottom) + 14px)}
+.iyr-para.iyr-ver{opacity:1}
+.iyr-para b{font-weight:700}
+.iyr-saludo{display:block;margin:16px auto 0;max-width:34ch;font-size:16px;line-height:1.45;text-align:center;opacity:.95;pointer-events:none}
+.iyr-saludo::before,.iyr-saludo::after,.iyr-nota::before,.iyr-nota::after{pointer-events:none}
+.iyr-nota{display:block;margin:12px auto 0;max-width:36ch;font-size:15px;line-height:1.45;text-align:center;position:relative;z-index:3}
+.iyr-nota button{display:inline;margin:0 0 0 6px;padding:6px 4px;border:0;background:none;color:inherit;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;min-height:auto;width:auto;box-shadow:none}</style>
+<script type="application/json" id="iyr-cfg">{"modo":"demo","hoja":true,"slug":"","api":"/crear/rsvp.php","wa":"573000000000","waOk":false,"clasica":"","sep":false,"titular":"Valeria","msgSi":"Hola, confirmo mi asistencia a los XV años de Valeria","msgNo":"Hola, no podré asistir a la celebración de Valeria. ¡Gracias por la invitación!","fin":"2027-02-22T23:59:59-05:00","limite":"2027-02-15T23:59:59-05:00","limiteTxt":"15 de febrero","fechaTxt":"22 de febrero","invitado":null,"max":1,"msgMax":300,"t":{"eyebrow":"Confirma tu asistencia","para":"Para","cupo":"cupo","cupos":"cupos","adulto":"adulto","adultos":"adultos","nino":"niño","ninos":"niños","reservaUno":"Hay 1 cupo reservado para {n}","reservaVarios":"Hay {c} cupos reservados para {n}","reservaSep":"Para {n}: {d}","asistiras":"¿Asistirás?","si":"Sí, ahí estaré","no":"No podré ir","cuantos":"¿Cuántos van?","deCupos":"de {c} cupos","deCupo":"de 1 cupo","hasta":"hasta {c} personas","unaPersona":"Tu confirmación es para 1 persona.","adultosT":"Adultos","ninosT":"Niños","menos":"Uno menos","mas":"Uno más","nombre":"Tu nombre","nombrePh":"Nombre y apellido","nombreFalta":"Escribe tu nombre para que sepan quién responde.","mensaje":"Mensaje para {t} (opcional)","mensajePh":"Unas palabras, una alergia, una canción…","enviar":"Enviar respuesta","enviando":"Enviando…","cerrar":"Cerrar","elige":"Elige si asistirás.","ninguno":"Cuéntanos cuántos van.","graciasN":"¡Gracias, {n}!","gracias":"¡Gracias por responder!","okSi1":"Quedó confirmada tu asistencia: va 1 persona.","okSiN":"Quedó confirmada tu asistencia: van {c} personas.","okNo":"Quedó guardado que no podrás asistir. ¡Gracias por avisar!","avisarWa":"Avisar también por WhatsApp","listo":"Listo","cambiar":"Cambiar mi respuesta","yaSi1":"Ya confirmaste: va 1 persona.","yaSiN":"Ya confirmaste: van {c} personas.","yaNo":"Respondiste que no podrás asistir.","cambiarCorto":"Cambiar","respondisteEl":"Tu respuesta del {f}","tarde":"La fecha para confirmar era el {f}, pero aún puedes enviar tu respuesta.","cerrado":"Esta celebración ya pasó, así que ya no se reciben confirmaciones. ¡Gracias por tu cariño!","vista":"Vista previa: así verán tus invitados la confirmación. Esta respuesta no se guarda.","demo":"Así confirman tus invitados: la respuesta te llega a tu panel. (Demostración: no se guarda.)","duena":"Estás viendo tu propia invitación: las respuestas de prueba no se guardan.","redError":"No pudimos enviar tu respuesta. Revisa tu conexión e intenta de nuevo, o avísale por WhatsApp.","personas1":"1 persona","personasN":"{c} personas","otra":"¿Eres otra persona? Responder aparte","bdHemos":"Hemos reservado ","bdCupo":" cupo para ti","bdCupos":" cupos para ti"}}</script>
+<script>(function(){
+'use strict';
+var C; try { C = JSON.parse(document.getElementById('iyr-cfg').textContent); } catch (e) { return; }
+var esDuena = window.__iyrDuena || function(){ return false; };
+var T = C.t, RE_COD = /^[2-9A-HJKMNP-Z]{6}$/;
+var Q = new URLSearchParams(location.search);
+function tx(s, o){ return String(s).replace(/\{(\w+)\}/g, function(m, k){ return o && o[k] !== undefined ? String(o[k]) : m; }); }
+function ls(k, v){ try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } return null; }
+function ahora(){ return Date.now(); }
+var cerrado = !!(C.fin && ahora() > Date.parse(C.fin));
+var tarde = !cerrado && !!(C.limite && ahora() > Date.parse(C.limite));
+
+var DUENA = esDuena(), GUARDA = C.modo === 'publica' && !DUENA;
+if (!C.hoja) return;
+
+/* ---------- el invitado ---------- */
+var G = {k: '', tipo: 'general', n: '', c: 0, ni: 0, total: 0, r: null, cl: '', nUrl: '', cUrl: 0};
+(function(){
+  var k = (Q.get('g') || '').toUpperCase();
+  if (RE_COD.test(k)) G.k = k;
+  G.nUrl = (Q.get('n') || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+  var c = parseInt(Q.get('c'), 10); G.cUrl = c > 0 && c <= 20 ? c : 0;
+  if (C.invitado) { G.tipo = 'lista'; G.k = C.invitado.k; G.n = C.invitado.n; G.c = C.invitado.c; G.ni = C.invitado.ni; G.total = C.invitado.total; }
+  if (C.slug) G.cl = ls('iyr_cl_' + C.slug) || '';
+  if (!/^[a-f0-9]{16}$/.test(G.cl)) G.cl = '';
+  /* quien respondió con un enlace viejo y quedó ligado a su invitado: este celular recuerda su código */
+  if (!G.k && C.slug && C.modo === 'publica') { var kl = (ls('iyr_k_' + C.slug) || '').toUpperCase(); if (RE_COD.test(kl)) { G.k = kl; G.kLocal = true; } }
+})();
+function cuposFrase(n, c, ni, sep){
+  if (sep && ni > 0) {
+    var p = [];
+    if (c > 0) p.push(c + ' ' + (c === 1 ? T.adulto : T.adultos));
+    p.push(ni + ' ' + (ni === 1 ? T.nino : T.ninos));
+    return tx(T.reservaSep, {n: n, d: p.join(' · ')});
+  }
+  var t = c + (sep ? 0 : ni);
+  if (t <= 0) return '';
+  return t === 1 ? tx(T.reservaUno, {n: n}) : tx(T.reservaVarios, {n: n, c: t});
+}
+function cuposCorto(c, ni, sep){
+  if (sep && ni > 0) return (c > 0 ? c + ' ' + (c === 1 ? T.adulto : T.adultos) + ' · ' : '') + ni + ' ' + (ni === 1 ? T.nino : T.ninos);
+  var t = c + (sep ? 0 : ni); return t > 0 ? t + ' ' + (t === 1 ? T.cupo : T.cupos) : '';
+}
+
+/* ---------- botones de confirmar de la plantilla ---------- */
+var reWa = new RegExp('^https?://(wa\\.me/' + C.wa + '\\?|api\\.whatsapp\\.com/send/?\\?phone=' + C.wa + '&)');
+function esRsvp(a){
+  if (!a || a.tagName !== 'A' || a.closest('#iyr-hoja')) return false;
+  if (a.id === 'rsvp-btn') return true;
+  var h = a.getAttribute('href') || '';
+  return reWa.test(h) && /[?&]text=/.test(h);
+}
+function botones(){ return Array.prototype.filter.call(document.querySelectorAll('a[href]'), esRsvp); }
+
+/* ---------- saludo: portada + línea antes del botón ---------- */
+function pillPortada(cont, nombre, corto){
+  if (!cont || cont.querySelector('.iyr-para')) return;
+  var p = document.createElement('div'); p.className = 'iyr-para';
+  p.appendChild(document.createTextNode(T.para + ' '));
+  var b = document.createElement('b'); b.textContent = nombre; p.appendChild(b);
+  if (corto) p.appendChild(document.createTextNode(' · ' + corto));
+  if (getComputedStyle(cont).position === 'static') cont.style.position = 'relative';
+  cont.appendChild(p);
+  /* que no tape ningún texto ni botón de la portada: la primera franja libre desde arriba (mitad de arriba) o desde
+     abajo; si no hay ninguna, arriba (tiene su propio fondo y se lee igual) */
+  setTimeout(function(){ try { ubicarPill(p, cont); } catch (e) {} p.classList.add('iyr-ver'); }, 700);
+}
+function obstaculos(cont, pill){
+  var out = [], area = innerWidth * innerHeight, rg = document.createRange();
+  var w = document.createTreeWalker(cont, NodeFilter.SHOW_TEXT, null), n;
+  while ((n = w.nextNode())) {
+    if (!n.nodeValue.trim()) continue;
+    var pe = n.parentElement; if (!pe || pill.contains(pe)) continue;
+    var cs = getComputedStyle(pe); if (cs.visibility === 'hidden' || cs.display === 'none') continue;
+    rg.selectNodeContents(n); var rs = rg.getClientRects();
+    for (var i = 0; i < rs.length; i++) if (rs[i].width > 1 && rs[i].height > 1) out.push(rs[i]);
+  }
+  cont.querySelectorAll('button,a,[data-abrir],img,svg,canvas').forEach(function(x){
+    if (pill.contains(x)) return; var q = x.getBoundingClientRect();
+    if (q.width > 2 && q.height > 2 && q.width * q.height < area * 0.3) out.push(q);
+  });
+  return out;
+}
+function ubicarPill(p, cont){
+  var obs = obstaculos(cont, p), r = p.getBoundingClientRect(), h = r.height + 8, x0 = r.left - 6, x1 = r.right + 6;
+  var libre = function(y){ for (var i = 0; i < obs.length; i++) { var q = obs[i]; if (q.left < x1 && q.right > x0 && q.top < y + h && q.bottom > y - 4) return false; } return true; };
+  var top0 = r.top, y;
+  for (y = top0; y < innerHeight * 0.45; y += 4) if (libre(y)) { if (y !== top0) p.style.top = (y - cont.getBoundingClientRect().top) + 'px'; return; }
+  var bot0 = innerHeight - r.height - Math.max(14, top0);
+  for (y = bot0; y > innerHeight * 0.55; y -= 4) if (libre(y)) { p.style.top = (y - cont.getBoundingClientRect().top) + 'px'; return; }
+}
+function pintarSaludo(){
+  var lista = G.tipo === 'lista', nombre = lista ? G.n : G.nUrl;
+  if (!nombre) return;
+  var c = lista ? G.c : G.cUrl, ni = lista ? G.ni : 0;
+  var corto = cuposCorto(c, ni, C.sep);
+  if (C.clasica === 'bodas') {
+    if (lista) {
+      var bx = document.getElementById('env-guest'), bn = document.getElementById('env-guest-name'), bc = document.getElementById('env-guest-cupos');
+      if (bx && bn) {
+        bn.textContent = nombre;
+        var tot = c + (C.sep ? 0 : ni);
+        if (bc) bc.textContent = C.sep && ni > 0 ? corto : (tot > 0 ? T.bdHemos + tot + (tot === 1 ? T.bdCupo : T.bdCupos) : '');
+        bx.hidden = false;
+      }
+    }
+  } else if (C.clasica === 'aurora') {
+    if (lista && !document.querySelector('.cover-greet')) {
+      var th = document.querySelector('#cover .tap-hint');
+      if (th && th.parentNode) {
+        var cg = document.createElement('div'); cg.className = 'cover-greet';
+        var s1 = document.createElement('span'); s1.textContent = C.t.para; var b1 = document.createElement('b'); b1.textContent = nombre;
+        cg.appendChild(s1); cg.appendChild(b1);
+        if (corto) { var s2 = document.createElement('span'); s2.style.marginTop = '6px'; s2.textContent = corto; cg.appendChild(s2); }
+        th.parentNode.insertBefore(cg, th);
+      }
+    }
+  } else if (C.clasica === 'mariposas') {
+    pillPortada(document.getElementById('opening'), nombre, corto);
+  } else {
+    pillPortada(document.getElementById('portada'), nombre, corto);
+  }
+  var frase = cuposFrase(nombre, c, ni, C.sep);
+  if (!frase) return;
+  botones().forEach(function(a){
+    var prev = a.previousElementSibling;
+    if (prev && prev.classList && prev.classList.contains('iyr-saludo')) { prev.textContent = frase; return; }
+    var p = document.createElement('p'); p.className = 'iyr-saludo'; p.textContent = frase;
+    a.parentNode.insertBefore(p, a);
+  });
+}
+
+/* ---------- estado bajo el botón: «Ya confirmaste: van 3 · Cambiar» ---------- */
+function resumenRespuesta(r){
+  if (!r) return '';
+  if (r.r === 'no') return T.yaNo;
+  var t = (r.a || 0) + (r.ni || 0);
+  return t === 1 ? T.yaSi1 : tx(T.yaSiN, {c: t});
+}
+function pintarEstado(){
+  botones().forEach(function(a){
+    var n = a.nextElementSibling;
+    if (!(n && n.classList && n.classList.contains('iyr-nota'))) {
+      if (!G.r) return;
+      n = document.createElement('p'); n.className = 'iyr-nota'; n.setAttribute('aria-live', 'polite');
+      a.parentNode.insertBefore(n, a.nextSibling);
+    }
+    if (!G.r) { n.remove(); return; }
+    n.textContent = '✓ ' + resumenRespuesta(G.r);
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = T.cambiarCorto;
+    b.addEventListener('click', function(){ abrir(a, true); });
+    n.appendChild(b);
+  });
+}
+
+/* ---------- datos del invitado (publicada): por fetch, el HTML no trae nada personal ---------- */
+function cargar(){
+  if (C.modo !== 'publica') return;
+  if (!G.k && !G.cl) return;
+  var u = C.api + '?a=yo&s=' + encodeURIComponent(C.slug) + (G.k ? '&g=' + G.k : '&cl=' + G.cl);
+  fetch(u, {credentials: 'same-origin', cache: 'no-store'}).then(function(r){ return r.json(); }).then(function(j){
+    if (!j || !j.ok) return;
+    if (typeof j.sep === 'boolean') C.sep = j.sep;
+    if (j.tipo === 'lista') { G.tipo = 'lista'; G.n = j.n; G.c = j.c; G.ni = j.ni; G.total = j.total; }
+    else if (G.k) { if (G.kLocal) { ls('iyr_k_' + C.slug, null); G.kLocal = false; } G.k = ''; }   // el código ya no está en la lista: responde como «sin lista»
+    G.r = j.r || null;
+    if (j.cerrado) cerrado = true;
+    if (j.tarde) tarde = true;
+    pintarSaludo(); pintarEstado();
+  }).catch(function(){});
+}
+
+/* ---------- la hoja ---------- */
+var H = null, origen = null, F = null, abiertaEn = 0, enviando = false;
+/* 2026-12-20 (hoja-confirmar): el botón «atrás» del celular cierra la hoja en vez de sacar al invitado de la invitación (una entrada en el
+   historial mientras está abierta, sin mover la página al volver; no dentro del editor ni en las muestras, donde «volver» cuenta las entradas), y si cierra sin enviar, lo que escribió sigue ahí al volver a abrirla */
+var BORR = null, volviendo = false, RESTA = 'auto', SOLA = true; try { SOLA = window.top === window.self && C.modo !== 'demo'; } catch (e) { SOLA = false; }
+function enHoja(){ try { return !!(history.state && history.state.iyrHoja); } catch (e) { return false; } }
+window.addEventListener('popstate', function(){ if (!enHoja()) { try { history.scrollRestoration = RESTA; } catch (e) {} } if (volviendo) { volviendo = false; if (H && H.classList.contains('iyr-in') && !enHoja()) marcaHoja(); return; } if (!enHoja()) cerrar(true); });
+function marcaHoja(){ if (!SOLA || volviendo || enHoja()) return; try { RESTA = history.scrollRestoration || 'auto'; history.scrollRestoration = 'manual'; history.pushState({iyrHoja: 1}, ''); } catch (e) {} }
+function guardarBorr(){ var n = document.getElementById('iyr-n'), m = document.getElementById('iyr-m'); if (F && m) BORR = {r: F.r, a: F.a, ni: F.ni, n: n ? n.value : F.n, m: m.value}; }
+function el(tag, cls, txt){ var e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; }
+function construir(){
+  H = el('div'); H.id = 'iyr-hoja';
+  H.innerHTML = '<div class="iyr-velo"></div>'
+    + '<div class="iyr-panel" role="dialog" aria-modal="true" aria-labelledby="iyr-tit">'
+    + '<span class="iyr-asa"></span><button type="button" class="iyr-x" data-iyr="cerrar"></button>'
+    + '<div class="iyr-cuerpo"></div></div>';
+  H.querySelector('.iyr-x').setAttribute('aria-label', T.cerrar); H.querySelector('.iyr-x').textContent = '×';
+  document.body.appendChild(H);
+  H.querySelector('.iyr-velo').addEventListener('click', cerrar);
+  document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape' && H.classList.contains('iyr-ver')) { ev.preventDefault(); cerrar(); } });
+  H.addEventListener('keydown', function(ev){
+    if (ev.key === 'Escape') return;   // lo atiende el de document (también con el foco fuera de la hoja)
+    if (/^Arrow(Left|Right|Up|Down)$/.test(ev.key) && ev.target && ev.target.classList && ev.target.classList.contains('iyr-op')) {
+      ev.preventDefault(); var v = F && F.r === 'si' ? 'no' : 'si'; marcarR(v); var o = H.querySelector('[data-iyr="r-' + v + '"]'); if (o) o.focus(); return;
+    }
+    if (ev.key !== 'Tab') return;
+    var fs = Array.prototype.filter.call(H.querySelectorAll('button,input,textarea,a[href],[tabindex="-1"]'), function(x){ return !x.disabled && x.offsetParent !== null && !x.closest('.iyr-trampa'); });
+    if (!fs.length) return;
+    var i = fs.indexOf(document.activeElement);
+    if (ev.shiftKey && i <= 0) { ev.preventDefault(); fs[fs.length - 1].focus(); }
+    else if (!ev.shiftKey && i === fs.length - 1) { ev.preventDefault(); fs[0].focus(); }
+  });
+  H.addEventListener('click', function(ev){ var b = ev.target.closest('[data-iyr]'); if (b) accion(b.getAttribute('data-iyr'), b, ev); });
+}
+function cuerpo(){ return H.querySelector('.iyr-cuerpo'); }
+function cabeza(c, centro){
+  var w = el('div', centro ? 'iyr-centro' : '');
+  w.appendChild(el('span', 'iyr-cejas', T.eyebrow));
+  var h = el('h2', 'iyr-tit', C.titular); h.id = 'iyr-tit'; h.tabIndex = -1; w.appendChild(h);
+  var nombre = G.tipo === 'lista' ? G.n : '';
+  if (nombre) { var ch = el('span', 'iyr-chip'); ch.textContent = T.para + ' ' + nombre + (cuposCorto(G.c, G.ni, C.sep) ? ' · ' + cuposCorto(G.c, G.ni, C.sep) : ''); w.appendChild(ch); }
+  c.appendChild(w);
+  var aviso = cerrado ? T.cerrado : (C.modo === 'demo' ? T.demo : (C.modo === 'vista' ? T.vista : (DUENA ? T.duena : (tarde && C.limiteTxt ? tx(T.tarde, {f: C.limiteTxt}) : ''))));
+  if (aviso) { var a = el('p', 'iyr-aviso', aviso); a.setAttribute('role', 'note'); c.appendChild(a); }
+}
+function topes(){
+  if (G.tipo === 'lista') {
+    if (C.sep && G.ni > 0) return {sep: true, a: G.c, ni: G.ni};
+    var t = G.total > 0 ? G.total : C.max; return {sep: false, a: t, ni: 0};
+  }
+  var m = G.cUrl > 0 ? G.cUrl : C.max;   // C.max = 1 desde 2026-10-13: sin cupos asignados, cada quien confirma solo su lugar
+  if (m <= 1) return {sep: false, a: 1, ni: 0};
+  return C.sep ? {sep: true, a: m, ni: m, junto: m} : {sep: false, a: m, ni: 0};
+}
+function vistaFormulario(){
+  var c = cuerpo(); c.innerHTML = ''; cabeza(c, false);
+  if (cerrado) { var b = el('button', 'iyr-btn iyr-sec', T.cerrar); b.type = 'button'; b.setAttribute('data-iyr', 'cerrar'); c.appendChild(b); return; }
+  var tp = topes();
+  var r0 = G.r || {};
+  var lst = G.tipo === 'lista';
+  /* cuántos van, por defecto: todos sus cupos (la mayoría va completa); el enlace general empieza en 1 */
+  F = {r: r0.r || '', a: r0.r === 'si' ? (r0.a || 0) : (lst || G.cUrl > 0 ? tp.a : 1), ni: r0.r === 'si' ? (r0.ni || 0) : (lst && tp.sep ? tp.ni : 0), n: r0.n || G.nUrl || '', m: r0.m || ''};
+  if (BORR) { F = BORR; BORR = null; }
+  if (!tp.sep) { F.a = Math.max(1, Math.min(tp.a, F.a + F.ni)); F.ni = 0; }
+  else { F.a = Math.min(F.a, tp.a); F.ni = Math.min(F.ni, tp.ni); if (F.a + F.ni < 1) { if (tp.a > 0) F.a = 1; else F.ni = 1; } }
+  var f = el('form'); f.noValidate = true; f.setAttribute('data-iyr-form', '');
+  if (G.tipo !== 'lista') {
+    var lbN = el('label', 'iyr-lb', T.nombre); lbN.setAttribute('for', 'iyr-n'); f.appendChild(lbN);
+    var inN = el('input', 'iyr-inp'); inN.id = 'iyr-n'; inN.maxLength = 60; inN.autocomplete = 'name'; inN.placeholder = T.nombrePh; inN.value = F.n; inN.setAttribute('aria-describedby', 'iyr-en');
+    f.appendChild(inN); var en = el('span', 'iyr-err'); en.id = 'iyr-en'; en.setAttribute('role', 'alert'); f.appendChild(en);
+    inN.addEventListener('input', function(){ if (en.textContent && inN.value.trim().length > 1) en.textContent = ''; });   // 2026-12-20: el aviso se va apenas escribe el nombre
+  }
+  var lb = el('span', 'iyr-lb', T.asistiras); lb.id = 'iyr-lr'; f.appendChild(lb);
+  var dos = el('div', 'iyr-dos'); dos.setAttribute('role', 'radiogroup'); dos.setAttribute('aria-labelledby', 'iyr-lr');
+  [['si', T.si], ['no', T.no]].forEach(function(o){
+    var b = el('button', 'iyr-op', o[1]); b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('data-iyr', 'r-' + o[0]);
+    b.setAttribute('aria-checked', F.r === o[0] ? 'true' : 'false'); b.tabIndex = (F.r === o[0] || (!F.r && o[0] === 'si')) ? 0 : -1; dos.appendChild(b);
+  });
+  f.appendChild(dos);
+  var er = el('span', 'iyr-err'); er.id = 'iyr-er'; er.setAttribute('role', 'alert'); f.appendChild(er);
+  var cu = el('div'); cu.id = 'iyr-cuantos'; cu.hidden = F.r !== 'si';
+  if (!tp.sep && tp.a === 1) cu.appendChild(el('p', 'iyr-de iyr-uno', T.unaPersona));   // 1 lugar: sin «¿Cuántos van?» ni + / −
+  else {
+  cu.appendChild(el('span', 'iyr-lb', T.cuantos));
+  var fila = el('div', 'iyr-paso');
+  if (tp.sep) {
+    if (tp.a > 0) fila.appendChild(paso('a', T.adultosT, tp.a));
+    if (tp.ni > 0) fila.appendChild(paso('ni', T.ninosT, tp.ni));
+  } else {
+    fila.appendChild(paso('a', '', tp.a));
+    var de = el('span', 'iyr-de', G.tipo === 'lista' ? (tp.a === 1 ? T.deCupo : tx(T.deCupos, {c: tp.a})) : tx(T.hasta, {c: tp.a})); fila.appendChild(de);
+  }
+  cu.appendChild(fila);
+  }
+  f.appendChild(cu);
+  var lbM = el('label', 'iyr-lb', tx(T.mensaje, {t: C.titular})); lbM.setAttribute('for', 'iyr-m'); f.appendChild(lbM);
+  var ta = el('textarea', 'iyr-inp'); ta.id = 'iyr-m'; ta.maxLength = C.msgMax; ta.rows = 3; ta.placeholder = T.mensajePh; ta.value = F.m; f.appendChild(ta);
+  var tr = el('div', 'iyr-trampa'); tr.setAttribute('aria-hidden', 'true');
+  var hp = el('input'); hp.type = 'text'; hp.name = 'iyr_sitio_web'; hp.tabIndex = -1; hp.autocomplete = 'off'; hp.id = 'iyr-hp'; tr.appendChild(hp); f.appendChild(tr);
+  var eg = el('span', 'iyr-err'); eg.id = 'iyr-eg'; eg.setAttribute('role', 'alert'); f.appendChild(eg);
+  var wa = el('a', 'iyr-btn iyr-wa', T.avisarWa); wa.id = 'iyr-wa-err'; wa.hidden = true; wa.target = '_blank'; wa.rel = 'noopener'; f.appendChild(wa);
+  var bt = el('button', 'iyr-btn', T.enviar); bt.type = 'submit'; bt.id = 'iyr-enviar'; f.appendChild(bt);
+  f.addEventListener('submit', function(ev){ ev.preventDefault(); enviar(); });
+  f.addEventListener('focusin', function(ev){ var t = ev.target; if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA') && matchMedia('(max-width:639px)').matches) setTimeout(function(){ try { t.scrollIntoView({block: 'center'}); } catch (e) {} }, 320); });
+  c.appendChild(f);
+}
+function paso(campo, rotulo, max){
+  var w = el('div', 'iyr-col');
+  if (rotulo) w.appendChild(el('span', 'iyr-sub', rotulo));
+  var g = el('div', 'iyr-pasoc'); g.setAttribute('role', 'group'); g.setAttribute('aria-label', rotulo || T.cuantos);
+  var m = el('button', '', '−'); m.type = 'button'; m.setAttribute('data-iyr', 'menos-' + campo); m.setAttribute('aria-label', T.menos + (rotulo ? ' · ' + rotulo : ''));
+  var o = el('output'); o.id = 'iyr-o-' + campo; o.setAttribute('aria-live', 'polite'); o.textContent = F[campo];
+  var p = el('button', '', '+'); p.type = 'button'; p.setAttribute('data-iyr', 'mas-' + campo); p.setAttribute('aria-label', T.mas + (rotulo ? ' · ' + rotulo : ''));
+  p.setAttribute('data-max', max);
+  g.appendChild(m); g.appendChild(o); g.appendChild(p); w.appendChild(g);
+  setTimeout(topesPaso, 0);
+  return w;
+}
+function topesPaso(){
+  if (!H) return;
+  var tp = topes();
+  ['a', 'ni'].forEach(function(k){
+    var m = H.querySelector('[data-iyr="menos-' + k + '"]'), p = H.querySelector('[data-iyr="mas-' + k + '"]'), o = document.getElementById('iyr-o-' + k);
+    if (!m || !p || !o) return;
+    var otro = k === 'a' ? F.ni : F.a, min = (tp.sep ? (otro > 0 ? 0 : 1) : 1), max = k === 'a' ? tp.a : tp.ni;
+    if (tp.junto) max = Math.min(max, tp.junto - otro);
+    o.textContent = F[k]; m.disabled = F[k] <= min; p.disabled = F[k] >= max;
+  });
+}
+function vistaResumen(){
+  var c = cuerpo(); c.innerHTML = ''; cabeza(c, false);
+  var r = G.r;
+  var p = el('p', 'iyr-txt', resumenRespuesta(r)); c.appendChild(p);
+  if (r && r.f) { var f = new Date(r.f); if (!isNaN(f)) c.appendChild(el('p', 'iyr-de', tx(T.respondisteEl, {f: f.toLocaleDateString(document.documentElement.lang === 'en' ? 'en-US' : 'es-CO', {day: 'numeric', month: 'long'})}))); }
+  if (r && r.m) c.appendChild(el('p', 'iyr-cita', r.m));
+  if (!cerrado) { var b = el('button', 'iyr-btn', T.cambiar); b.type = 'button'; b.setAttribute('data-iyr', 'cambiar'); c.appendChild(b); }
+  var wa = enlaceWa(r); if (wa) c.appendChild(wa);
+  if (!cerrado && (G.tipo !== 'lista' || G.kLocal)) { var o = el('button', 'iyr-link', T.otra); o.type = 'button'; o.setAttribute('data-iyr', 'otra'); c.appendChild(o); }
+  var x = el('button', 'iyr-link', T.cerrar); x.type = 'button'; x.setAttribute('data-iyr', 'cerrar'); c.appendChild(x);
+}
+function vistaGracias(r, nota){
+  var c = cuerpo(); c.innerHTML = '';
+  var w = el('div', 'iyr-centro');
+  var ok = el('span', 'iyr-ok'); ok.innerHTML = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>';
+  w.appendChild(ok);
+  var nombre = G.tipo === 'lista' ? G.n : (r && r.n) || '';
+  var h = el('h2', 'iyr-tit', nombre ? tx(T.graciasN, {n: nombre}) : T.gracias); h.id = 'iyr-tit'; h.tabIndex = -1; w.appendChild(h);
+  var t = r.r === 'no' ? T.okNo : (((r.a || 0) + (r.ni || 0)) === 1 ? T.okSi1 : tx(T.okSiN, {c: (r.a || 0) + (r.ni || 0)}));
+  w.appendChild(el('p', 'iyr-txt', t));
+  if (nota) { var a = el('p', 'iyr-aviso', nota); w.appendChild(a); }
+  c.appendChild(w);
+  var wa = enlaceWa(r); if (wa) c.appendChild(wa);
+  var b = el('button', 'iyr-btn iyr-sec', T.listo); b.type = 'button'; b.setAttribute('data-iyr', 'cerrar'); c.appendChild(b);
+  if (!cerrado) { var cm = el('button', 'iyr-link', T.cambiar); cm.type = 'button'; cm.setAttribute('data-iyr', 'cambiar'); c.appendChild(cm); }
+  enfocarTitulo();
+}
+function textoWa(r){
+  var nombre = (G.tipo === 'lista' ? G.n : (r && r.n) || F && F.n || '').trim();
+  var s;
+  if (r && r.r === 'no') s = C.msgNo + (nombre ? ' — ' + nombre : '');
+  else {
+    var t = r ? (r.a || 0) + (r.ni || 0) : 0;
+    s = C.msgSi + (nombre ? ' — ' + nombre : '') + (t > 0 ? ' (' + (t === 1 ? T.personas1 : tx(T.personasN, {c: t})) + ')' : '');
+  }
+  if (r && r.m) s += '\n\n' + r.m;
+  return s;
+}
+function enlaceWa(r){
+  if (!C.waOk) return null;
+  var a = el('a', 'iyr-btn iyr-wa');
+  a.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm5.5-5.8c-.3-.2-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-1.7-.9-2.9-1.6-4-3.5-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.5.7.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.5-.3Z"/></svg>';
+  a.appendChild(document.createTextNode(T.avisarWa));
+  a.href = 'https://api.whatsapp.com/send?phone=' + C.wa + '&text=' + encodeURIComponent(textoWa(r));
+  a.target = '_blank'; a.rel = 'noopener';
+  return a;
+}
+function marcarR(v){
+  F.r = v;
+  H.querySelectorAll('.iyr-op').forEach(function(b){ var on = b.getAttribute('data-iyr') === 'r-' + v; b.setAttribute('aria-checked', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; });
+  var cu = document.getElementById('iyr-cuantos'); if (cu) cu.hidden = v !== 'si';
+  var er = document.getElementById('iyr-er'); if (er) er.textContent = '';
+}
+function accion(a, b, ev){
+  if (a === 'cerrar') { cerrar(); return; }
+  if (a === 'cambiar') { vistaFormulario(); enfocarTitulo(); return; }
+  if (a === 'otra') {
+    G.cl = ''; G.r = null; BORR = null;
+    if (G.kLocal) { G.k = ''; G.kLocal = false; G.tipo = 'general'; G.n = ''; G.c = 0; G.ni = 0; G.total = 0; if (C.slug) ls('iyr_k_' + C.slug, null); }
+    if (C.slug) ls('iyr_cl_' + C.slug, null);
+    pintarEstado(); vistaFormulario(); enfocarTitulo(); return;
+  }
+  if (a === 'r-si' || a === 'r-no') { marcarR(a.slice(2)); return; }
+  var m = /^(menos|mas)-(a|ni)$/.exec(a);
+  if (m) {
+    var tp = topes(), k = m[2], antes = F[k];
+    F[k] += m[1] === 'mas' ? 1 : -1;
+    F[k] = Math.max(0, Math.min(k === 'a' ? tp.a : tp.ni, F[k]));
+    if (tp.junto && F.a + F.ni > tp.junto) F[k] = antes;
+    if (!tp.sep) F[k] = Math.max(1, F[k]); else if (F.a + F.ni < 1) F[k] = antes;
+    topesPaso();
+  }
+}
+function enfocarTitulo(){
+  var h = document.getElementById('iyr-tit'); if (h) { try { h.focus({preventScroll: true}); } catch (e) { h.focus(); } }
+  setTimeout(function(){ var t = document.getElementById('iyr-tit'); if (t && H && H.classList.contains('iyr-ver') && !H.contains(document.activeElement)) t.focus(); }, 60);
+}
+function abrir(a, cambiar){
+  if (!H) construir();
+  origen = a || null; abiertaEn = ahora();
+  if (G.r && !cambiar) vistaResumen(); else vistaFormulario();
+  H.classList.add('iyr-ver'); document.documentElement.classList.add('iyr-bloq');
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ H.classList.add('iyr-in'); }); });
+  marcaHoja(); enfocarTitulo();
+}
+function cerrar(atras){
+  if (!H || !H.classList.contains('iyr-in')) return;
+  guardarBorr(); if (atras !== true && SOLA && enHoja()) { volviendo = true; history.back(); }
+  H.classList.remove('iyr-in'); document.documentElement.classList.remove('iyr-bloq');
+  setTimeout(function(){ H.classList.remove('iyr-ver'); }, 260);
+  if (origen && origen.focus) { try { origen.focus({preventScroll: true}); } catch (e) {} }
+}
+function enviar(){
+  if (enviando) return;
+  var eg = document.getElementById('iyr-eg'), er = document.getElementById('iyr-er'), en = document.getElementById('iyr-en'), bt = document.getElementById('iyr-enviar');
+  eg.textContent = ''; document.getElementById('iyr-wa-err').hidden = true;
+  var inN = document.getElementById('iyr-n');
+  if (inN) { F.n = inN.value.replace(/\s+/g, ' ').trim().slice(0, 60); if (F.n.length < 2) { en.textContent = T.nombreFalta; inN.focus(); return; } en.textContent = ''; }
+  if (F.r !== 'si' && F.r !== 'no') { er.textContent = T.elige; var o = H.querySelector('.iyr-op'); if (o) o.focus(); return; }
+  if (F.r === 'si' && F.a + F.ni < 1) { er.textContent = T.ninguno; return; }
+  F.m = (document.getElementById('iyr-m').value || '').slice(0, C.msgMax);
+  var r = {r: F.r, a: F.r === 'si' ? F.a : 0, ni: F.r === 'si' ? F.ni : 0, m: F.m.trim(), f: new Date().toISOString(), n: F.n};
+  if (!GUARDA) {   // vista previa, demostración o la dueña viendo su invitación: no se guarda
+    G.r = r; pintarEstado(); vistaGracias(r, C.modo === 'demo' ? T.demo : (C.modo === 'vista' ? T.vista : T.duena)); return;
+  }
+  enviando = true; bt.disabled = true; bt.textContent = T.enviando;
+  var fd = new FormData();
+  fd.append('a', 'rsvp'); fd.append('s', C.slug); fd.append('r', r.r); fd.append('ad', String(r.a)); fd.append('ni', String(r.ni)); fd.append('m', r.m);
+  if (G.tipo === 'lista' && G.k) fd.append('g', G.k); else { fd.append('n', F.n); if (G.cl) fd.append('cl', G.cl); if (G.nUrl) fd.append('vn', '1'); if (G.cUrl > 0) fd.append('c', String(G.cUrl)); }
+  fd.append('hp', document.getElementById('iyr-hp').value || ''); fd.append('ms', String(ahora() - abiertaEn));
+  fetch(C.api, {method: 'POST', body: fd, credentials: 'same-origin'}).then(function(res){ return res.json().catch(function(){ return {ok: false}; }); }).then(function(j){
+    enviando = false; bt.disabled = false; bt.textContent = T.enviar;
+    if (j && j.ok && j.r) {
+      G.r = j.r; if (j.cl) { G.cl = j.cl; ls('iyr_cl_' + C.slug, j.cl); }
+      if (j.k && RE_COD.test(j.k)) {   // enlace viejo ligado a su invitado de la lista
+        G.tipo = 'lista'; G.k = j.k; G.n = j.n || G.n; G.c = j.c || 0; G.ni = j.ni || 0; G.total = j.total || 0; G.kLocal = true;
+        ls('iyr_k_' + C.slug, j.k); pintarSaludo();
+      }
+      if (j.cerrado) cerrado = true;
+      pintarEstado(); vistaGracias(j.r, '');
+      return;
+    }
+    if (j && j.cerrado) { cerrado = true; vistaFormulario(); return; }
+    eg.textContent = (j && j.error) || T.redError;
+    var w = document.getElementById('iyr-wa-err'); if (C.waOk) { w.href = 'https://api.whatsapp.com/send?phone=' + C.wa + '&text=' + encodeURIComponent(textoWa(r)); w.hidden = false; }
+  }).catch(function(){
+    enviando = false; bt.disabled = false; bt.textContent = T.enviar;
+    eg.textContent = T.redError;
+    var w = document.getElementById('iyr-wa-err'); if (C.waOk) { w.href = 'https://api.whatsapp.com/send?phone=' + C.wa + '&text=' + encodeURIComponent(textoWa(r)); w.hidden = false; }
+  });
+}
+
+/* un toque en el botón de confirmar de la plantilla abre la hoja (captura: antes que cualquier otro manejador) */
+document.addEventListener('click', function(ev){
+  if (ev.defaultPrevented || ev.button > 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+  var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+  if (!esRsvp(a)) return;
+  ev.preventDefault(); ev.stopPropagation();
+  abrir(a, false);
+}, true);
+
+function iniciar(){ if (G.tipo === 'lista' || G.nUrl) pintarSaludo(); pintarEstado(); cargar(); }
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
+})();</script>
+<style>.iy-larga{overflow-wrap:anywhere;word-break:break-word}</style><script>/* arreglos-crear P2: enlaces y números largos se parten */(function(){var R=/\S{16,}/g,S=/[\d\/.:@_=?&]/,X=/^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|OPTION|TITLE|INPUT|SELECT|svg|text|tspan)$/;function largo(t){return t.length>=24||S.test(t);}function partir(raiz){if(!raiz||!document.createTreeWalker)return;var tw=document.createTreeWalker(raiz,4,null),n,cola=[];while((n=tw.nextNode())){var v=n.nodeValue;if(v.length<16||!/\S{16,}/.test(v))continue;var p=n.parentNode;if(!p||p.nodeType!==1||X.test(p.nodeName)||p.classList.contains("iy-larga")||p.closest("[contenteditable],svg"))continue;cola.push(n);}cola.forEach(function(n){var v=n.nodeValue,m,ult=0,fr=null;R.lastIndex=0;while((m=R.exec(v))){if(!largo(m[0]))continue;var ws=getComputedStyle(n.parentNode).whiteSpace;if(ws==="nowrap"||ws==="pre")return;fr=fr||document.createDocumentFragment();if(m.index>ult)fr.appendChild(document.createTextNode(v.slice(ult,m.index)));var s=document.createElement("span");s.className="iy-larga";s.textContent=m[0];fr.appendChild(s);ult=m.index+m[0].length;}if(!fr)return;if(ult<v.length)fr.appendChild(document.createTextNode(v.slice(ult)));n.parentNode.replaceChild(fr,n);});}try{partir(document.body);}catch(e){}})();</script>
+<div id="iyDemoAviso" role="status" aria-live="polite"></div>
+<style>
+#iyDemoAviso{position:fixed;left:50%;bottom:16px;z-index:401;width:calc(100% - 32px);max-width:420px;box-sizing:border-box;padding:13px 16px;border:1px solid rgba(243,227,195,.4);border-radius:14px;background:#1c0e18;color:#f3e3c3;font:500 14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;box-shadow:0 8px 28px rgba(0,0,0,.32);opacity:0;visibility:hidden;transform:translate(-50%,8px);transition:opacity .25s ease,transform .25s ease,visibility .25s}
+#iyDemoAviso.ver{opacity:1;visibility:visible;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){#iyDemoAviso{transition:none}}
+</style>
+<script>(function(){var aviso=document.getElementById('iyDemoAviso'),timer=0;document.addEventListener('click',function(ev){var a=ev.target&&ev.target.closest?ev.target.closest('a[href]'):null;if(!a)return;var href=a.getAttribute('href')||'';if(href.indexOf('573000000000')<0||!(href.indexOf('wa.me')>=0||href.indexOf('whatsapp.com')>=0))return;ev.preventDefault();aviso.textContent='Esta vista previa no envía confirmaciones. Configura el número de WhatsApp antes de compartirla.';aviso.classList.add('ver');clearTimeout(timer);timer=setTimeout(function(){aviso.classList.remove('ver')},4500)},true)})();</script>
+</body>
+</html>
