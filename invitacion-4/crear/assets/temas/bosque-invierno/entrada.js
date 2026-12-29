@@ -886,7 +886,8 @@
     }
     return true;
   }
-  zona.addEventListener('pointerdown', e => { e.preventDefault(); tocar(); });
+  // En pantallas táctiles la activación para reproducir audio llega con el click.
+  zona.addEventListener('click', e => { e.preventDefault(); tocar(); });
   addEventListener('resize', () => { if (medir() && !corriendo) render(tAhora); });
 
   const lista = cargar().then(() => { render(0); if (!GRABAR2) play(); return true; });
