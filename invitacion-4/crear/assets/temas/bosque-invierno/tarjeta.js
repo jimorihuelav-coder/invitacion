@@ -39,7 +39,7 @@
   let portadaPedida = false;
   function pedirPortada() { if (portadaPedida) return; portadaPedida = true; for (let i = DIF.length - 1; i >= 0; i--) if (!DIF[i].S || DIF[i].S.id === 'inicio') { DIF[i].im.src = DIF[i].src; DIF.splice(i, 1); } }
   function cargarCerca(sy) {
-    if (!DIF.length || (!libre && CON_ENTRADA && sy < G.vh * 0.25)) return;
+    if (!DIF.length || !(libre || !CON_ENTRADA)) return;
     for (let i = DIF.length - 1; i >= 0; i--) { const d = DIF[i]; const top = d.S && d.S.top != null ? d.S.top : 0; if (!d.S || top < sy + G.vh * 2.2) { d.im.src = d.src; DIF.splice(i, 1); } }
   }
   window.addEventListener('entrada:etapa', e => { if (e.detail === 'apertura') pedirPortada(); });
