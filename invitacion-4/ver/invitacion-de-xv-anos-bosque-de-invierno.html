@@ -834,7 +834,11 @@ function enviar(){
   if (F.r === 'si' && F.a + F.ni < 1) { er.textContent = T.ninguno; return; }
   F.m = (document.getElementById('iyr-m').value || '').slice(0, C.msgMax);
   var r = {r: F.r, a: F.r === 'si' ? F.a : 0, ni: F.r === 'si' ? F.ni : 0, m: F.m.trim(), f: new Date().toISOString(), n: F.n};
-  if (!GUARDA) {   // vista previa, demostración o la dueña viendo su invitación: no se guarda
+  if (!GUARDA) {   // En esta invitación, enviar abre WhatsApp con la respuesta completa
+    if (C.waOk) {
+      window.location.href = 'https://api.whatsapp.com/send?phone=' + C.wa + '&text=' + encodeURIComponent(textoWa(r));
+      return;
+    }
     G.r = r; pintarEstado(); vistaGracias(r, C.modo === 'demo' ? T.demo : (C.modo === 'vista' ? T.vista : T.duena)); return;
   }
   enviando = true; bt.disabled = true; bt.textContent = T.enviando;
